@@ -1,0 +1,28 @@
+{
+  "name": "afkpatches",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Tells PC gamers what changed in a game since they last played.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "pull": "node src/pull.ts",
+    "stats": "node src/stats.ts",
+    "last-played": "node --env-file-if-exists=.env src/last-played.ts",
+    "coverage": "node src/coverage-report.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.0.2"
+  }
+}
