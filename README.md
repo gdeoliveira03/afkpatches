@@ -27,6 +27,7 @@ npm run coverage         # which games still post patch notes on Steam
 npm run label            # label posts as patch or not, to score the classifier
 npm run eval             # what scoring the classifier would cost
 npm run classify         # what sorting your stored posts would cost
+npm run brief -- rust 2026-06-01   # the biggest changes since that day
 npm test
 npm run typecheck
 ```
@@ -55,6 +56,10 @@ On the 74 labeled posts kept for the final score:
 That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. Both halves' scores and mistakes are in `evals/patch-scores.json`.
 
 `npm run eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
+
+### Briefs
+
+`npm run brief -- <game> <YYYY-MM-DD>` shows up to 10 of the biggest changes since that day, each with a link to its official post. Add `--all` for every change. It only uses posts that `npm run classify` has already sorted, so it calls no AI. Some games keep the full notes for big updates on their own site, so the brief links those updates and warns that changes may be missing.
 
 ### Test posts
 

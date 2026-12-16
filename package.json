@@ -15,6 +15,7 @@
     "coverage": "node src/coverage-report.ts",
     "classify": "node --env-file-if-exists=.env src/classify.ts",
     "eval": "node --env-file-if-exists=.env src/eval.ts",
+    "brief": "node src/show-brief.ts",
     "label:pick": "node src/label-pick.ts",
     "label": "node src/label.ts",
     "test": "node --test \"test/*.test.ts\"",

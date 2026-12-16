@@ -21,16 +21,18 @@ export type Coverage = {
   lastPatchNotes: Date | null;
 };
 
-export async function getCoverage(db: Db, now = new Date()): Promise<Coverage[]> {
+/** Every game, or just one when given its app ID. */
+export async function getCoverage(db: Db, now = new Date(), appid: number | null = null): Promise<Coverage[]> {
   const rows = await db.query<{ appid: number; name: string; last_patch_notes: Date | null }>(
     `SELECT g.appid, g.name, max(p.posted_at) FILTER (
        WHERE coalesce(r.is_patch, true) AND (p.steam_patch_tag
          OR (SELECT count(*) FROM regexp_matches(p.contents, $1, 'gi')) >= $2)
      ) AS last_patch_notes
      FROM games g LEFT JOIN posts p USING (appid) LEFT JOIN post_reads r USING (gid)
+     WHERE $3::integer IS NULL OR g.appid = $3
      GROUP BY g.appid, g.name
      ORDER BY g.name`,
-    [CHANGE_WORDS, MIN_CHANGE_WORDS],
+    [CHANGE_WORDS, MIN_CHANGE_WORDS, appid],
   );
 
   const yearAgo = new Date(now);
