@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import Link from "next/link";
+import "./globals.css";
+
+const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font" });
+
+export const metadata: Metadata = {
+  title: { default: "AFKPatches: what changed while you were away", template: "%s | AFKPatches" },
+  description: "Pick a game and the day you last played. See the biggest changes since, each linked to its official post.",
+};
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={font.variable}>
+      <body>
+        <header className="top">
+          <Link href="/" className="name">AFKPatches</Link>
+        </header>
+        <main>{children}</main>
+        <footer>
+          <p>
+            AI (Claude) picks out the changes from official Steam posts and can get them wrong, so check the linked post.
+            Patch notes belong to their publishers.
+          </p>
+          <p>
+            Free and <a href="https://github.com/gdeoliveira03/afkpatches">open source</a>. Not affiliated with Valve or Steam.
+          </p>
+        </footer>
+      </body>
+    </html>
+  );
+}

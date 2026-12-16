@@ -1,8 +1,8 @@
 # AFKPatches
 
-Coming back to a game after months away? AFKPatches will tell you what changed since you last played, with a link to the official post behind every claim.
+Coming back to a game after months away? AFKPatches tells you what changed since you last played, with a link to the official post behind every claim.
 
-**Status:** early. There is no app to use yet. Right now it collects every official Steam announcement for the games in `games.json` and checks which of those games still post their patch notes on Steam.
+**Status:** early. The web page runs on your own machine but isn't online yet. Pick one of the games in `games.json` and the day you last played, and it shows the biggest changes since.
 
 ## What v1 will do
 
@@ -28,11 +28,12 @@ npm run label            # label posts as patch or not, to score the classifier
 npm run eval             # what scoring the classifier would cost
 npm run classify         # what sorting your stored posts would cost
 npm run brief -- rust 2026-06-01   # the biggest changes since that day
+npm run dev              # the web page, at http://localhost:3000
 npm test
 npm run typecheck
 ```
 
-Data goes into a local Postgres (PGlite) in `.data/`. To use your own Postgres, set `DATABASE_URL`.
+Data goes into a local Postgres (PGlite) in `.data/`. Only one program can have it open, so stop the web page before running the other commands. To use your own Postgres, set `DATABASE_URL`.
 
 To add a game, put its Steam app ID and name in `games.json`. The app ID is the number in its store page URL.
 
@@ -60,6 +61,10 @@ That's a small test, and most of its labels came from the same family of AI mode
 ### Briefs
 
 `npm run brief -- <game> <YYYY-MM-DD>` shows up to 10 of the biggest changes since that day, each with a link to its official post. Add `--all` for every change. It only uses posts that `npm run classify` has already sorted, so it calls no AI. Some games keep the full notes for big updates on their own site, so the brief links those updates and warns that changes may be missing.
+
+### Web page
+
+The page shows the same brief as the command, with a link you can share for each game and date. It's empty until you've run `npm run pull` and `npm run classify -- --yes`, which needs an Anthropic API key. Dates are in UTC.
 
 ### Test posts
 

@@ -9,6 +9,9 @@
     "node": ">=24"
   },
   "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
     "pull": "node src/pull.ts",
     "stats": "node src/stats.ts",
     "last-played": "node --env-file-if-exists=.env src/last-played.ts",
@@ -24,12 +27,17 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",
     "@electric-sql/pglite": "^0.6.3",
+    "next": "^16.5.2",
     "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^7.0.2"
   }
 }

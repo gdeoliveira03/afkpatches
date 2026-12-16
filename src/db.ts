@@ -1,6 +1,7 @@
 // Uses DATABASE_URL (Neon, Docker, any Postgres) when set. Otherwise runs PGlite, a real
 // Postgres stored in .data/, so a new contributor needs no database setup.
 
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
@@ -59,12 +60,49 @@ function openServer(connectionString: string): Db {
 }
 
 async function openLocal(path: string): Promise<Db> {
-  if (!path.startsWith("memory://")) await mkdir(path, { recursive: true });
-  const lite = await PGlite.create(path);
+  if (path.startsWith("memory://")) return wrapLocal(await PGlite.create(path));
+  await mkdir(path, { recursive: true });
+  const unlock = lock(`${path}.lock`);
+  try {
+    return wrapLocal(await PGlite.create(path), unlock);
+  } catch (error) {
+    unlock();
+    throw error;
+  }
+}
+
+function wrapLocal(lite: PGlite, onClose = () => {}): Db {
   return {
     query: async <T>(sql: string, params?: unknown[]) => (await lite.query<T>(sql, params)).rows,
-    close: () => lite.close(),
+    close: () => lite.close().finally(onClose),
   };
+}
+
+/**
+ * PGlite doesn't stop two processes from opening the same files, and then one of them silently
+ * loses what it wrote. The lock file holds the owner's process ID, so one left behind by a
+ * crash or Ctrl+C is ignored.
+ */
+function lock(file: string): () => void {
+  try {
+    writeFileSync(file, String(process.pid), { flag: "wx" });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+    const owner = Number(readFileSync(file, "utf8"));
+    if (isRunning(owner)) {
+      throw new Error(`The local database is in use by process ${owner}. Stop the web page or the other command, then try again. If neither is running, delete ${file}.`);
+    }
+    writeFileSync(file, String(process.pid));
+  }
+  return () => rmSync(file, { force: true });
+}
+
+function isRunning(pid: number): boolean {
+  try {
+    return pid > 0 && process.kill(pid, 0);
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
 }
 
 export async function saveGame(db: Db, game: Game): Promise<void> {

@@ -1,4 +1,8 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { openDb, saveGame, savePosts } from "../src/db.ts";
 import type { Post } from "../src/steam.ts";
@@ -23,5 +27,22 @@ test("a rerun adds only new posts and updates only edited ones", async () => {
     assert.equal(rows[0]?.posted_at.toISOString(), "2026-01-02T03:04:05.000Z");
   } finally {
     await db.close();
+  }
+});
+
+test("a second process can't open the local database, but a leftover lock doesn't block it", async () => {
+  const folder = await mkdtemp(join(tmpdir(), "afkpatches-"));
+  const path = join(folder, "db");
+  try {
+    const db = await openDb(path);
+    await assert.rejects(openDb(path), /in use by process/);
+    await db.close();
+
+    const gone = spawnSync(process.execPath, ["-e", ""]).pid;
+    await writeFile(`${path}.lock`, String(gone));
+    await (await openDb(path)).close();
+    assert.deepEqual(await readdir(folder), ["db"]);
+  } finally {
+    await rm(folder, { recursive: true });
   }
 });
