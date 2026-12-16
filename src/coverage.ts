@@ -9,8 +9,8 @@
 
 import type { Db } from "./db.ts";
 
-const MIN_CHANGE_WORDS = 4;
-const CHANGE_WORDS =
+export const MIN_CHANGE_WORDS = 4;
+export const CHANGE_WORDS =
   "\\m(fixed|fixes|reduced|increased|decreased|lowered|adjusted|buffed|nerfed|no longer|now (deals?|has|have|grants?))\\M";
 
 export type Coverage = {

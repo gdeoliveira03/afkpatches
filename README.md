@@ -24,6 +24,7 @@ npm run pull             # every game in games.json
 npm run pull -- 252490   # just one, by Steam app ID
 npm run stats            # what's in the database
 npm run coverage         # which games still post patch notes on Steam
+npm run label            # label posts as patch or not, to score the classifier (coming next)
 npm test
 npm run typecheck
 ```
@@ -37,6 +38,10 @@ To add a game, put its Steam app ID and name in `games.json`. The app ID is the 
 `npm run last-played -- <profile link>` checks whether Steam shares last-played dates for a profile. It needs a Steam API key in `.env` (copy `.env.example`).
 
 In our test, Steam returned dates for the key's owner but not for a second account, so v1 will ask for the date instead of using Steam sign-in.
+
+### Test posts
+
+`evals/patch-labels.json` lists 150 posts marked "patch", "not patch" or "unsure". They'll be used to score the classifier that sorts patches from news. Most were labeled by AI (Claude), not by a person, and each entry says which.
 
 ## Limits
 

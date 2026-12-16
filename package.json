@@ -13,6 +13,8 @@
     "stats": "node src/stats.ts",
     "last-played": "node --env-file-if-exists=.env src/last-played.ts",
     "coverage": "node src/coverage-report.ts",
+    "label:pick": "node src/label-pick.ts",
+    "label": "node src/label.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"
   },
