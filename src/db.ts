@@ -29,6 +29,18 @@ const SCHEMA = [
     first_seen_at timestamptz NOT NULL DEFAULT now(),
     changed_at timestamptz NOT NULL DEFAULT now()
   )`,
+  // What the classifier said about each post. post_changed_at and prompt_version show when a
+  // post was edited or the prompt changed since, so it needs reading again.
+  `CREATE TABLE IF NOT EXISTS post_reads (
+    gid text PRIMARY KEY REFERENCES posts (gid),
+    is_patch boolean NOT NULL,
+    reason text NOT NULL,
+    changes jsonb NOT NULL,
+    model text NOT NULL,
+    prompt_version integer NOT NULL,
+    post_changed_at timestamptz NOT NULL,
+    read_at timestamptz NOT NULL DEFAULT now()
+  )`,
   `CREATE INDEX IF NOT EXISTS posts_by_game_and_date ON posts (appid, posted_at DESC)`,
 ];
 

@@ -1,0 +1,84 @@
+{
+  "tuning": {
+    "date": "2026-12-16",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "promptVersion": 2,
+    "costDollars": 0.0384,
+    "classifier": {
+      "posts": 72,
+      "patches": 38,
+      "found": 37,
+      "falseAlarms": 0,
+      "recall": 0.9736842105263158,
+      "precision": 1
+    },
+    "keywordRule": {
+      "posts": 72,
+      "patches": 38,
+      "found": 32,
+      "falseAlarms": 4,
+      "recall": 0.8421052631578947,
+      "precision": 0.8888888888888888
+    },
+    "changes": {
+      "kept": 420,
+      "dropped": 1
+    },
+    "wrong": [
+      {
+        "gid": "6300039510119919466",
+        "game": "Elden Ring",
+        "title": "Patch Notes Version 1.10.1",
+        "label": "patch"
+      }
+    ]
+  },
+  "final": {
+    "date": "2026-12-16",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "promptVersion": 2,
+    "costDollars": 0.039,
+    "classifier": {
+      "posts": 74,
+      "patches": 42,
+      "found": 41,
+      "falseAlarms": 2,
+      "recall": 0.9761904761904762,
+      "precision": 0.9534883720930233
+    },
+    "keywordRule": {
+      "posts": 74,
+      "patches": 42,
+      "found": 37,
+      "falseAlarms": 2,
+      "recall": 0.8809523809523809,
+      "precision": 0.9487179487179487
+    },
+    "changes": {
+      "kept": 455,
+      "dropped": 0
+    },
+    "wrong": [
+      {
+        "gid": "1847286114033781",
+        "game": "Rust",
+        "title": "HALLOWEEN 2026",
+        "label": "not patch"
+      },
+      {
+        "gid": "1803527891699247",
+        "game": "Red Dead Redemption 2",
+        "title": "Strange Tales of the West Emerge in Red Dead Online",
+        "label": "patch"
+      },
+      {
+        "gid": "5762994032390835370",
+        "game": "Baldur's Gate 3",
+        "title": "Community Update #26 Evil Endings, New Beginnings",
+        "label": "not patch"
+      }
+    ]
+  }
+}

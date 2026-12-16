@@ -24,7 +24,9 @@ npm run pull             # every game in games.json
 npm run pull -- 252490   # just one, by Steam app ID
 npm run stats            # what's in the database
 npm run coverage         # which games still post patch notes on Steam
-npm run label            # label posts as patch or not, to score the classifier (coming next)
+npm run label            # label posts as patch or not, to score the classifier
+npm run eval             # what scoring the classifier would cost
+npm run classify         # what sorting your stored posts would cost
 npm test
 npm run typecheck
 ```
@@ -39,9 +41,24 @@ To add a game, put its Steam app ID and name in `games.json`. The app ID is the 
 
 In our test, Steam returned dates for the key's owner but not for a second account, so v1 will ask for the date instead of using Steam sign-in.
 
+### Sorting patches from news
+
+The classifier sends each post to Claude Haiku 5.5, which says whether it's a patch and lists the main changes, each with a size and a quote from the post. A change is dropped if its quote isn't really in the post. The coverage labels still use a simpler keyword rule.
+
+On the 74 labeled posts kept for the final score:
+
+| | Patches found | Right when it says "patch" |
+|---|---|---|
+| Classifier | 41 of 42 (97.6%) | 95.3% |
+| Keyword rule | 37 of 42 (88.1%) | 94.9% |
+
+That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. Both halves' scores and mistakes are in `evals/patch-scores.json`.
+
+`npm run eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
+
 ### Test posts
 
-`evals/patch-labels.json` lists 150 posts marked "patch", "not patch" or "unsure". They'll be used to score the classifier that sorts patches from news. Most were labeled by AI (Claude), not by a person, and each entry says which.
+`evals/patch-labels.json` lists 150 posts marked "patch", "not patch" or "unsure". They're used to score the classifier. They're split into two halves: the prompt may only be adjusted using the first, and the second gives the final score. The mix is balanced on purpose, so the score won't equal its accuracy on all posts. Most were labeled by AI (Claude), not by a person, and each entry says which.
 
 ## Limits
 

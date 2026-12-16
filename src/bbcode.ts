@@ -1,6 +1,6 @@
 // Turns Steam's post markup ([h2], [list], [b]...) into safe HTML for the labeling page.
 // Everything is escaped first, so a post can't add its own HTML. Links become plain text,
-// and images and videos become a short note.
+// and images and videos become a short note. bbcodeToText gives the same post as plain text.
 
 const SAME_NAME = "b|i|u|h1|h2|h3|h4|h5|p|table|tr|th|td|code";
 const RENAMED: Record<string, string> = {
@@ -28,5 +28,24 @@ export function bbcodeToHtml(text: string): string {
     .replace(/(<\/?(?:p|h\d|ul|ol|li|hr|blockquote)>)\s*\n\s*/g, "$1")
     .replaceAll("\u0001", "[")
     .replaceAll("\u0002", "]")
+    .trim();
+}
+
+/** Plain text for the AI to read: one line per paragraph or bullet, no markup or media. */
+export function bbcodeToText(text: string): string {
+  return bbcodeToHtml(text)
+    .replace(/<span class="media">\w+<\/span>/g, "")
+    .replace(/<li>/g, "\n- ")
+    .replace(/<\/t[hd]>/g, " | ")
+    .replace(/<\/?(?:p|h\d|ul|ol|hr|blockquote|table|tr)>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&amp;", "&")
+    .replace(/[^\S\n]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/^-\n+/gm, "- ")
+    .replace(/\n{2,}/g, "\n")
     .trim();
 }

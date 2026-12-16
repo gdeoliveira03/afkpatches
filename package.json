@@ -13,14 +13,18 @@
     "stats": "node src/stats.ts",
     "last-played": "node --env-file-if-exists=.env src/last-played.ts",
     "coverage": "node src/coverage-report.ts",
+    "classify": "node --env-file-if-exists=.env src/classify.ts",
+    "eval": "node --env-file-if-exists=.env src/eval.ts",
     "label:pick": "node src/label-pick.ts",
     "label": "node src/label.ts",
     "test": "node --test \"test/*.test.ts\"",
     "typecheck": "tsc"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@electric-sql/pglite": "^0.6.3",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

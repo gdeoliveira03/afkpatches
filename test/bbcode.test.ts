@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bbcodeToHtml } from "../src/bbcode.ts";
+import { bbcodeToHtml, bbcodeToText } from "../src/bbcode.ts";
 
 test("turns Steam markup into HTML", () => {
   assert.equal(
@@ -18,4 +18,9 @@ test("drops blank lines around blocks but keeps them in plain text", () => {
 test("a post can't add its own HTML", () => {
   const html = bbcodeToHtml('<img src=x onerror=alert(1)>[b onclick="x"]hi[/b][p]<script>x</script>[/p]');
   assert.equal(html, "&lt;img src=x onerror=alert(1)&gt;<b>hi</b><p>&lt;script&gt;x&lt;/script&gt;</p>");
+});
+
+test("plain text keeps the words and bullets, and drops markup and media", () => {
+  const post = "[h2]Fixes[/h2][list][*][p]Nerfed the [b]AK[/b] &amp; <T>[/p][/*][*]Servers \\[EU][/list][img]x.png[/img][p]See [url=https://a.test]notes[/url][/p]";
+  assert.equal(bbcodeToText(post), "Fixes\n- Nerfed the AK &amp; <T>\n- Servers [EU]\nSee notes");
 });

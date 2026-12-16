@@ -1,4 +1,4 @@
-// The hand-labeled posts that the patch classifier gets scored against.
+// The labeled posts that the patch classifier gets scored against. Most labels came from AI.
 // They live in evals/patch-labels.json: links, titles and labels, not the post text.
 
 import { readFile, rename, writeFile } from "node:fs/promises";
