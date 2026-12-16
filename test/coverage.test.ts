@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { getCoverage } from "../src/coverage.ts";
 import { openDb, saveGame, savePosts } from "../src/db.ts";
+import { getUnreadPosts, savePostRead } from "../src/post-reads.ts";
 
 test("labels each game by its latest real patch notes", async () => {
   const db = await openDb("memory://");
@@ -32,6 +33,16 @@ test("labels each game by its latest real patch notes", async () => {
         ["D", "announcements only", null],
         ["E", "announcements only", null],
       ],
+    );
+
+    // The classifier can rule a post out (B), but its yes isn't enough without notes-style text (D).
+    for (const post of await getUnreadPosts(db, "2026-01-01")) {
+      if (post.gid === "1") continue;
+      await savePostRead(db, post, { isPatch: post.gid === "4", reason: "r", changes: [], dropped: [] });
+    }
+    assert.deepEqual(
+      (await getCoverage(db, new Date("2026-12-12"))).map((c) => c.level),
+      ["patch notes", "announcements only", "announcements only", "announcements only", "announcements only"],
     );
   } finally {
     await db.close();

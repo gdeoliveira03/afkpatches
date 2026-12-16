@@ -2,10 +2,11 @@
 // example) only post announcements there and keep the details on their own site, and the
 // app has to be upfront about that.
 //
-// Temporary rule until the classifier exists: a post counts as patch notes if Steam tagged
-// it, or if it uses change words like "fixed" or "reduced" at least 4 times. Titles aren't
-// used: Rust never says "patch" in its titles, and Path of Exile puts version numbers in
-// release-date news.
+// A post counts as patch notes if Steam tagged it, or if it uses change words like "fixed" or
+// "reduced" at least 4 times. Titles aren't used: Rust never says "patch" in its titles, and
+// Path of Exile puts version numbers in release-date news. If the classifier has read the post,
+// it has to agree. Its answer isn't enough alone, because it also counts announcements of new
+// heroes or maps, and Overwatch posts those without its balance changes.
 
 import type { Db } from "./db.ts";
 
@@ -23,10 +24,10 @@ export type Coverage = {
 export async function getCoverage(db: Db, now = new Date()): Promise<Coverage[]> {
   const rows = await db.query<{ appid: number; name: string; last_patch_notes: Date | null }>(
     `SELECT g.appid, g.name, max(p.posted_at) FILTER (
-       WHERE p.steam_patch_tag
-         OR (SELECT count(*) FROM regexp_matches(p.contents, $1, 'gi')) >= $2
+       WHERE coalesce(r.is_patch, true) AND (p.steam_patch_tag
+         OR (SELECT count(*) FROM regexp_matches(p.contents, $1, 'gi')) >= $2)
      ) AS last_patch_notes
-     FROM games g LEFT JOIN posts p USING (appid)
+     FROM games g LEFT JOIN posts p USING (appid) LEFT JOIN post_reads r USING (gid)
      GROUP BY g.appid, g.name
      ORDER BY g.name`,
     [CHANGE_WORDS, MIN_CHANGE_WORDS],

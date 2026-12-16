@@ -43,7 +43,7 @@ In our test, Steam returned dates for the key's owner but not for a second accou
 
 ### Sorting patches from news
 
-The classifier sends each post to Claude Haiku 5.5, which says whether it's a patch and lists the main changes, each with a size and a quote from the post. A change is dropped if its quote isn't really in the post. The coverage labels still use a simpler keyword rule.
+The classifier sends each post to Claude Haiku 5.5, which says whether it's a patch and lists the main changes, each with a size and a quote from the post. A change is dropped if its quote isn't really in the post. A game's coverage label needs a post that the classifier calls a patch and that reads like detailed notes, so big announcements alone don't count.
 
 On the 74 labeled posts kept for the final score:
 
