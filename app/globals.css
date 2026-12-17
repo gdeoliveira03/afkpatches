@@ -126,6 +126,8 @@ blockquote::after { content: "\201D"; }
 .update li { padding-block: 0.25rem; }
 .update li::marker { color: var(--quiet); }
 .update > a { display: inline-block; padding-block: 0.625rem 1.125rem; }
+.also { padding-bottom: 1.125rem; }
+.also p { color: var(--quiet); font-size: 0.9375rem; }
 
 .games ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; margin-top: 0.75rem; }
 .games li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 1px solid var(--line); }

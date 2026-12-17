@@ -5,6 +5,7 @@ import type { Change } from "./classifier.ts";
 import { getCoverage, type Coverage } from "./coverage.ts";
 import type { Db } from "./db.ts";
 import { findOutsideNotes } from "./outside-notes.ts";
+import { isSameChange, keyWords, mergePosts, type Post, type Update } from "./same-update.ts";
 
 const MAX_HIGHLIGHTS = 10;
 const SIZES = ["major", "medium", "minor"] as const;
@@ -12,7 +13,6 @@ const DAY = 24 * 60 * 60 * 1000;
 
 export type Source = { title: string; url: string; postedAt: Date };
 export type Highlight = Change & { source: Source };
-export type Patch = Source & { changes: Change[] };
 export type OutsideNotes = Source & { notesUrl: string };
 
 export type Brief = {
@@ -20,8 +20,8 @@ export type Brief = {
   coverage: Coverage;
   /** The biggest changes, biggest first. */
   highlights: Highlight[];
-  /** Every patch since then with all its changes, newest first. */
-  patches: Patch[];
+  /** Every update since then with all its changes, newest first. */
+  updates: Update[];
   /** Updates whose full notes are outside Steam, newest first. Their biggest changes may be missing. */
   outsideNotes: OutsideNotes[];
   /** Posts from this period the classifier hasn't read. Above 0 means changes may be missing. */
@@ -37,21 +37,20 @@ export async function getBrief(db: Db, appid: number, since: string): Promise<Br
   const [coverage] = await getCoverage(db, new Date(), appid);
   if (!coverage) return null;
 
-  const posts = await db.query<Patch & { contents: string; isPatch: boolean | null }>(
-    `SELECT p.title, p.url, p.posted_at AS "postedAt", p.contents, r.is_patch AS "isPatch", r.changes
+  const posts = await db.query<Post & { contents: string; isPatch: boolean | null }>(
+    `SELECT p.title, p.url, p.posted_at AS "postedAt", p.contents, p.steam_patch_tag AS "steamPatchTag",
+            r.is_patch AS "isPatch", r.changes
      FROM posts p LEFT JOIN post_reads r USING (gid)
      WHERE p.appid = $1 AND p.posted_at >= $2::date
      ORDER BY p.posted_at DESC, p.gid`,
     [appid, since],
   );
-  const patches = posts
-    .filter((post) => post.isPatch)
-    .map(({ title, url, postedAt, changes }): Patch => ({ title, url, postedAt, changes }));
+  const updates = mergePosts(posts.filter((post) => post.isPatch));
   return {
     since,
     coverage,
-    highlights: pickHighlights(patches),
-    patches,
+    highlights: pickHighlights(updates),
+    updates,
     outsideNotes: listOutsideNotes(posts),
     unsorted: posts.filter((post) => post.isPatch === null).length,
   };
@@ -69,14 +68,15 @@ function listOutsideNotes(posts: (Source & { contents: string })[]): OutsideNote
 
 /**
  * Major changes come before medium, and medium before minor. Within a size, it takes each
- * patch's biggest change, newest patch first, then each one's second biggest, and so on. That
- * way one huge patch can't fill the list.
+ * update's biggest change, newest update first, then each one's second biggest, and so on. That
+ * way one huge update can't fill the list. In an update, the main post's changes come before
+ * the ones only its other posts list.
  */
-function pickHighlights(patches: Patch[]): Highlight[] {
+function pickHighlights(updates: Update[]): Highlight[] {
   const ranked = SIZES.flatMap((size) => {
-    const bySize = patches.map(({ changes, ...source }) =>
+    const bySize = updates.map((update) => [update, ...update.others].flatMap(({ changes, ...source }) =>
       changes.filter((change) => change.size === size).map((change) => ({ ...change, source })),
-    );
+    ));
     const most = Math.max(0, ...bySize.map((changes) => changes.length));
     return Array.from({ length: most }, (_, rank) => bySize.flatMap((changes) => changes[rank] ?? [])).flat();
   });
@@ -90,23 +90,15 @@ function pickHighlights(patches: Patch[]): Highlight[] {
 }
 
 /**
- * Updates are often announced twice, as a preview and again at release. Two changes are the
- * same news if they come from different posts within a month and share most of their words.
+ * Posts about the same update are already merged, but a repeat can slip through. Two changes are
+ * the same news if they come from different posts within a month and share most of their words.
  * The repeat only leaves the highlights; it stays in the full list.
  */
 function isRepeat(a: Highlight, b: Highlight): boolean {
   if (a.source.url === b.source.url) return false;
   if (Math.abs(a.source.postedAt.getTime() - b.source.postedAt.getTime()) > 31 * DAY) return false;
-  const [wordsA, wordsB] = [keyWords(a.summary), keyWords(b.summary)];
-  const shared = [...wordsA].filter((word) => wordsB.has(word)).length;
-  return shared >= 3 && shared / Math.min(wordsA.size, wordsB.size) >= 0.55;
+  return isSameChange(keyWords(a.summary), keyWords(b.summary));
 }
-
-const FILLER = new Set("the and for are was were with that this from into now new add adds added has have can its game players player".split(" "));
-
-const keyWords = (text: string) =>
-  new Set((text.toLowerCase().match(/[\p{L}\d][\p{L}\d.'-]*/gu) ?? []).map((word) => word.replace(/[.'-]+$/, ""))
-    .filter((word) => (word.length > 2 || /\d/.test(word)) && !FILLER.has(word)));
 
 function isPastDate(text: string): boolean {
   const date = new Date(`${text}T00:00:00Z`);

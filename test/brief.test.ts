@@ -42,7 +42,7 @@ test("a brief covers only this game's patches since the date, each with its sour
   }, async (db) => {
     const brief = (await getBrief(db, 7, "2026-03-01"))!;
     assert.equal(brief.coverage.name, "Test Game");
-    assert.deepEqual(brief.patches.map((patch) => patch.title), ["Post later", "Post sameDay"]);
+    assert.deepEqual(brief.updates.map((update) => update.title), ["Post later", "Post sameDay"]);
     assert.deepEqual(
       brief.highlights.map(({ summary, source }) => [summary, source.url]),
       [["Boats added", "https://example.test/later"], ["Door fixed", "https://example.test/sameDay"]],
@@ -68,7 +68,20 @@ test("an update announced twice is highlighted once, but similar changes months 
   }, async (db) => {
     const brief = (await getBrief(db, 7, "2026-01-01"))!;
     assert.deepEqual(brief.highlights.map((change) => change.source.title), ["Post release", "Post months"]);
-    assert.equal(brief.patches.length, 3);
+    assert.equal(brief.updates.length, 3);
+  });
+});
+
+test("posts about one update are merged, and changes only a preview lists are highlighted last", () => {
+  const shared: [Change["size"], string][] = ["Boats sail between distant islands", "Horses carry heavy cargo loads", "Castles burn during siege battles", "Merchants sell rare spices cheaply"]
+    .map((summary) => ["medium", summary]);
+  return withPosts({
+    release: { date: "2026-05-10", changes: shared },
+    preview: { date: "2026-05-01", changes: [["medium", "Dragons guard mountain treasure"], ...shared] },
+  }, async (db) => {
+    const { updates, highlights } = (await getBrief(db, 7, "2026-01-01"))!;
+    assert.deepEqual(updates.map(({ title, others }) => [title, others.map((post) => [post.title, post.changes.length])]), [["Post release", [["Post preview", 1]]]]);
+    assert.deepEqual(highlights.map((change) => change.source.title), [...shared.map(() => "Post release"), "Post preview"]);
   });
 });
 

@@ -1,5 +1,5 @@
 // npm run brief -- rust 2026-06-01         the biggest changes since that day
-// npm run brief -- rust 2026-06-01 --all   every change, grouped by patch
+// npm run brief -- rust 2026-06-01 --all   every change, grouped by update
 //
 // The game can be part of its name or its Steam app ID.
 
@@ -7,6 +7,7 @@ import { parseArgs } from "node:util";
 import { getBrief, type Brief } from "./brief.ts";
 import { openDb } from "./db.ts";
 import { findGame } from "./games.ts";
+import { countChanges } from "./same-update.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -33,7 +34,7 @@ try {
   await db.close();
 }
 
-function print({ coverage, highlights, patches, outsideNotes, unsorted }: Brief): void {
+function print({ coverage, highlights, updates, outsideNotes, unsorted }: Brief): void {
   console.log(`\n${coverage.name}: what changed since ${since}\n`);
   if (coverage.level === "announcements only") {
     console.log("This game hasn't posted detailed patch notes on Steam in the last year, so fixes and balance changes may be missing.\n");
@@ -48,19 +49,21 @@ function print({ coverage, highlights, patches, outsideNotes, unsorted }: Brief)
     if (shown.length < outsideNotes.length) console.log(`- and ${outsideNotes.length - shown.length} more`);
     console.log();
   }
-  if (patches.length === 0) {
+  if (updates.length === 0) {
     console.log("No changes found in its Steam posts.");
   } else if (values.all) {
-    for (const patch of patches) {
-      console.log(`${day(patch.postedAt)}  ${patch.title}\n${patch.url}`);
-      for (const change of patch.changes) console.log(`  [${change.size}] ${change.summary}`);
+    for (const update of updates) {
+      for (const post of [update, ...update.others]) {
+        console.log(`${post === update ? "" : "Also in "}${day(post.postedAt)}  ${post.title}\n${post.url}`);
+        for (const change of post.changes) console.log(`  [${change.size}] ${change.summary}`);
+      }
       console.log();
     }
   } else {
     for (const { summary, size, source } of highlights) {
       console.log(`- ${summary}\n  ${size}, ${day(source.postedAt)}, ${source.title}\n  ${source.url}`);
     }
-    const total = patches.reduce((sum, patch) => sum + patch.changes.length, 0);
-    console.log(`\nFrom ${patches.length} patches with ${total} changes. Add --all to see every one.`);
+    const total = updates.reduce((sum, update) => sum + countChanges(update), 0);
+    console.log(`\nFrom ${updates.length} updates with ${total} changes. Add --all to see every one.`);
   }
 }
