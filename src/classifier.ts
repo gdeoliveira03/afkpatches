@@ -10,7 +10,11 @@ import { z } from "zod";
 import { bbcodeToText } from "./bbcode.ts";
 import { MODEL, PRICES, costOf, isOneOff, runWithinBudget, type Effort } from "./claude.ts";
 
-/** Raise this after changing the prompt or the answer format, so stored posts get read again. */
+/**
+ * Raise this after changing the prompt or the answer format, so stored posts get read again.
+ * Reading all of them costs about $3, so the rule for announcements was added without raising it,
+ * and only the posts it was written for were read again.
+ */
 export const PROMPT_VERSION = 3;
 export const DEFAULT_EFFORT: Effort = "low";
 
@@ -23,7 +27,7 @@ First decide whether the post is a patch. It is a patch if the post itself lists
 These count as patches:
 - Full patch notes posted before the update is out.
 - A post that mixes news with real changes, even if the changes are a small part near the end.
-- An announcement that describes specific lasting additions, even if the full notes are somewhere else.
+- An announcement of an update that is out, or whose full notes it links to, if it names at least one lasting addition or rework, such as new heroes, a new mode or a new mechanic. It doesn't need details, and a joking or advertising tone doesn't matter. List what it names.
 
 These do not:
 - A post that only says an update is out or links to notes elsewhere, without listing changes.

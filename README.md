@@ -58,7 +58,7 @@ On the 74 labeled posts kept for the final score:
 | Classifier | 41 of 42 (97.6%) | 95.3% |
 | Keyword rule | 37 of 42 (88.1%) | 94.9% |
 
-That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. The prompt has since gained one rule, that developer diaries about upcoming changes aren't patches. It was only checked on the first half, where it found 37 of 38 patches with one false alarm. Both halves' scores and mistakes are in `evals/patch-scores.json`.
+That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. The prompt has since gained one rule, that developer diaries about upcoming changes aren't patches. It was only checked on the first half, where it found 37 of 38 patches with one false alarm. A later edit says that announcing an update that's already out counts, even without details. That was only checked on the first half's 34 news posts, with the same single false alarm. Both halves' scores and mistakes are in `evals/patch-scores.json`.
 
 `npm run eval`, `npm run ask:eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
 
@@ -84,6 +84,20 @@ Scores on the final half, run once on 2026-12-17:
 | Cost per question | $0.0017 |
 
 It's a small test, and an AI wrote the questions and checked the claims, so treat the scores as a rough guide. Both halves are in `evals/question-scores.json`.
+
+### Why search doesn't use embeddings
+
+Search is plain Postgres full-text search. I compared it with pgvector, using the bge-small model, on 50 new questions worded the way a player might ask, not the way the notes say it. "Both" merges the two result lists.
+
+| | Words | Vectors | Both |
+| --- | --- | --- | --- |
+| Right patch in the top 8, searching the question as typed | 30 of 50 | 38 of 50 | 31 of 50 |
+| Agent's answer was right, first run | 39 of 50 | 41 of 50 | 41 of 50 |
+| Agent's answer was right, second run | 42 of 50 | 41 of 50 | not run |
+
+Vectors are clearly better at raw questions. But the agent rewrites the question in the words the notes would use and tries again if that fails, which closes the gap. Most of its wrong answers came after it had already found the right patch, so better search wouldn't fix them. The rule, set before any scores, was to add vectors only if they gave at least 4 more right answers out of 50. They didn't, and they would more than double the storage search needs and add a model to run. A search box without an agent behind it would be a good reason to look again.
+
+An AI (Claude) wrote the questions and graded the answers, so a difference of 2 or 3 means little. Every question and result is in `evals/search-comparison.json`.
 
 ### Web page
 

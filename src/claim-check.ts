@@ -64,10 +64,11 @@ export async function checkAnswer(
   const checked = readReply(response, Checked);
   if (!checked) return { answer: null, cost };
   const textOf = new Map(checked.claims.map(({ claim, text }) => [claim, text.trim()]));
-  // A claim the check skipped is unchecked, so it goes too.
+  // A claim the check skipped is unchecked, so it goes too. So does one it marked "[REMOVE]"
+  // instead of leaving it empty.
   const kept = claims
     .map((claim, index) => ({ ...claim, text: textOf.get(index + 1) ?? "" }))
-    .filter((claim) => claim.text !== "");
+    .filter((claim) => claim.text !== "" && !claim.text.includes("[REMOVE]"));
   return { answer: { covered: covered && kept.length > 0, claims: kept, note: note && checked.note.trim() }, cost };
 }
 

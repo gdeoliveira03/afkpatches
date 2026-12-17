@@ -1,0 +1,1288 @@
+{
+  "date": "2026-12-17",
+  "embeddingModel": "Xenova/bge-small-en-v1.5 (q8, 384 dimensions, halfvec)",
+  "pgvector": "0.8.7",
+  "combinedBy": "reciprocal rank fusion (60) of each search's top 50",
+  "answersBy": "claude-haiku-5-5",
+  "writtenAndGradedBy": "Claude",
+  "foundInTop8": {
+    "words": 30,
+    "vectors": 38,
+    "both": 31
+  },
+  "answeredRight": {
+    "words": [
+      39,
+      42
+    ],
+    "vectors": [
+      41,
+      41
+    ],
+    "both": [
+      41
+    ]
+  },
+  "questions": [
+    {
+      "game": "7 Days to Die",
+      "question": "My console buddies don't show up when I look for a server. Is that fixed?",
+      "sources": [
+        "1785321795773447",
+        "1784506359224068"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "ARC Raiders",
+      "question": "Is there a rope thing for getting up buildings now?",
+      "sources": [
+        "1846018067928872"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "ARC Raiders",
+      "question": "If I bring expensive gear, do I get put against tougher people?",
+      "sources": [
+        "1833334318566689"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Apex Legends",
+      "question": "Did they get rid of that intro that shows off last game's winners before you jump?",
+      "sources": [
+        "1835871199313857"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Battlefield 6",
+      "question": "My bike used to throw me off when I did tricks. Is that fixed?",
+      "sources": [
+        "1832065502815429"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Battlefield 6",
+      "question": "When I'm flying, can I tell if I'm low enough to hide from missiles?",
+      "sources": [
+        "1832065502815429"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Bloons TD 6",
+      "question": "Is there a bonus for only using one of each tower?",
+      "sources": [
+        "1851095567566560"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Cities: Skylines II",
+      "question": "Can I stop houses from popping up along a street?",
+      "sources": [
+        "1826992588592709"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Civilization VII",
+      "question": "A leader I already wiped out came back and kept introducing himself. Did they fix that?",
+      "sources": [
+        "1808061939503633"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          false
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Counter-Strike 2",
+      "question": "Can I line up my smokes before the round starts?",
+      "sources": [
+        "1845383656379136"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Counter-Strike 2",
+      "question": "My aim dot blends into bright walls. Can I put a border around it?",
+      "sources": [
+        "1845383656379136"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Crusader Kings III",
+      "question": "My big building project vanished when my heir took over. Was that a bug?",
+      "sources": [
+        "1816215235351596"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          false
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Cyberpunk 2077",
+      "question": "Did they add more ways to change how V looks?",
+      "sources": [
+        "1785321795772422"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Cyberpunk 2077",
+      "question": "I got a 5080. Does the game do anything special with it?",
+      "sources": [
+        "1789580505302900"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Dead by Daylight",
+      "question": "Do I still have to sit through the trailer every time I open the game?",
+      "sources": [
+        "1815034433037239",
+        "1816849002023860"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          false
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Deadlock",
+      "question": "Can Vindicta punch people while she's in the air?",
+      "sources": [
+        "1826362059925616"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Deep Rock Galactic",
+      "question": "What was that mission where you ride a huge drill down?",
+      "sources": [
+        "6890025005348584366"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Don't Starve Together",
+      "question": "The big worm attacks never show up in my world even though I turned them on. Is it broken?",
+      "sources": [
+        "1848664643343655",
+        "1848664643344073"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Elden Ring",
+      "question": "My summoned buddies keep getting knocked around. Did they make them tougher?",
+      "sources": [
+        "5963413094366301750"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Elden Ring",
+      "question": "I couldn't attack other people's games in part of the DLC map. Was that a glitch?",
+      "sources": [
+        "5963414363390447947"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Fallout 76",
+      "question": "Is it worth staying healthy and never getting sick now?",
+      "sources": [
+        "6240387642473514591",
+        "5842939267338951324"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Hades II",
+      "question": "Are the twin daggers stronger now?",
+      "sources": [
+        "1802354289729251"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          false
+        ],
+        "vectors": [
+          false,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Hearts of Iron IV",
+      "question": "When a country splits in two, do the rebels start with no laws?",
+      "sources": [
+        "1802354289690956"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Helldivers 2",
+      "question": "Can I get banned for changing the game's files?",
+      "sources": [
+        "1848664643360280"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Helldivers 2",
+      "question": "The mushroom tower looked like a missing texture on some planets. Fixed?",
+      "sources": [
+        "5759622039993783420"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          false
+        ],
+        "vectors": [
+          false,
+          false
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Marvel Rivals",
+      "question": "Does Gambit get his cards back faster?",
+      "sources": [
+        "1846018067929016"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          false,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "question": "Does sleeping at camp cost something now?",
+      "sources": [
+        "1795917897344600"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Monster Hunter Wilds",
+      "question": "My traps vanished from the quick wheel while I had my sword out. Is that known?",
+      "sources": [
+        "1825093633183688"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          false,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Mount & Blade II: Bannerlord",
+      "question": "I couldn't see my own army's flags with Nvidia upscaling on. Is that sorted?",
+      "sources": [
+        "1817483467040157"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "No Man's Sky",
+      "question": "Can I dig up dinosaur bones?",
+      "sources": [
+        "1795283637788201"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Overwatch",
+      "question": "Is there any solo practice stuff for Kiriko?",
+      "sources": [
+        "6890025005363935048"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Palworld",
+      "question": "Can I steal pals from the bad guys out at sea?",
+      "sources": [
+        "1837955055355658"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Palworld",
+      "question": "Do I get more bullets per batch now?",
+      "sources": [
+        "1837955055355658"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Path of Exile 2",
+      "question": "The Vaal temple felt like it gave nothing. Did they make it more rewarding?",
+      "sources": [
+        "1819386365088317"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Path of Exile 2",
+      "question": "Who's the hardest new boss in the forest?",
+      "sources": [
+        "1832065502813330"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          false
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Phasmophobia",
+      "question": "The security cameras at the farm kept flashing when I was in the van. Fixed?",
+      "sources": [
+        "1849827110445832"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          true,
+          false
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "R.E.P.O.",
+      "question": "Flashing lights give me migraines. Can I turn them off?",
+      "sources": [
+        "1803527891921829"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Rainbow Six Siege",
+      "question": "The fake name I play under got changed. Why?",
+      "sources": [
+        "6242640076614524013"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          false
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          false
+        ]
+      }
+    },
+    {
+      "game": "Risk of Rain 2",
+      "question": "Does that item that teleports you away still save you from every deadly hit?",
+      "sources": [
+        "1792751526182312"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": false,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Rust",
+      "question": "Are there NPCs driving around on the water now?",
+      "sources": [
+        "1848664643342609"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Rust",
+      "question": "What's the most people one server can hold?",
+      "sources": [
+        "1851095567574560"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          false
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Satisfactory",
+      "question": "Can I lay fluid lines in a neat row without lining them up by hand?",
+      "sources": [
+        "1801617199560021",
+        "1795283637981282"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Satisfactory",
+      "question": "How early can I fly now?",
+      "sources": [
+        "6242640076615256249"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Sea of Thieves",
+      "question": "Where do I drop off contraband in the volcano area?",
+      "sources": [
+        "1818752592124326",
+        "1818752592124377"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Stardew Valley",
+      "question": "Wild plants I picked out of pots gave me no experience. Was that a bug?",
+      "sources": [
+        "6146943657174036265"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Stellaris",
+      "question": "Is the reward for making holy planets still random?",
+      "sources": [
+        "1836506165583034",
+        "1836506165578216",
+        "1837955055356722",
+        "1838407329254079",
+        "1844115010491664"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "Terraria",
+      "question": "Is there an easier way to pick those secret worlds than typing a code?",
+      "sources": [
+        "1822556746169234"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "The Finals",
+      "question": "Is there a map set in space?",
+      "sources": [
+        "1836506165583340"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": false
+      },
+      "answeredRight": {
+        "words": [
+          false,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "The Witcher 3",
+      "question": "Why is it asking me to agree to privacy stuff again?",
+      "sources": [
+        "1846018067929400"
+      ],
+      "foundInTop8": {
+        "words": false,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    },
+    {
+      "game": "V Rising",
+      "question": "Half my menus switched to English. Is that just me?",
+      "sources": [
+        "1833968530900688"
+      ],
+      "foundInTop8": {
+        "words": true,
+        "vectors": true,
+        "both": true
+      },
+      "answeredRight": {
+        "words": [
+          true,
+          true
+        ],
+        "vectors": [
+          true,
+          true
+        ],
+        "both": [
+          true
+        ]
+      }
+    }
+  ]
+}

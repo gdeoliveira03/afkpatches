@@ -119,6 +119,8 @@ test("the claim check sees only the claims and their lines, and what it cuts is 
   // A claim it skipped was never checked.
   const skipped = await play([bowSearch, draft, checked(["Bow damage went down 10%."])]);
   assert.equal(skipped.result.answer?.claims.length, 1);
+  const marked = await play([bowSearch, draft, checked(["Bow damage went down 10%.", "Swords are the best.[REMOVE]"])]);
+  assert.equal(marked.result.answer?.claims.length, 1);
   const nothingLeft = await play([bowSearch, draft, checked(["", ""])]);
   assert.equal(nothingLeft.result.answer?.covered, false);
   const failed = await play([bowSearch, draft, { content: [{ type: "text", text: "Looks good" }], stop_reason: "end_turn" }]);
