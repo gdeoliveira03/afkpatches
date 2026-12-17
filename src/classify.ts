@@ -6,17 +6,15 @@
 
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { estimateCost, readPosts } from "./classifier.ts";
+import { estimateCost } from "./classifier.ts";
 import { MODEL, explainFailure } from "./claude.ts";
 import { openDb } from "./db.ts";
-import { indexPatches } from "./passages.ts";
-import { getUnreadPosts, savePostRead } from "./post-reads.ts";
+import { getUnreadPosts } from "./post-reads.ts";
+import { sortPosts, threeYearsAgo } from "./updater.ts";
 
-const threeYearsAgo = new Date();
-threeYearsAgo.setUTCFullYear(threeYearsAgo.getUTCFullYear() - 3);
 const { values } = parseArgs({
   options: {
-    since: { type: "string", default: threeYearsAgo.toISOString().slice(0, 10) },
+    since: { type: "string", default: threeYearsAgo() },
     yes: { type: "boolean", default: false },
     "max-cost": { type: "string", default: "1.00" },
   },
@@ -26,31 +24,22 @@ if (!(maxCost > 0)) throw new Error("--max-cost must be a dollar amount above 0"
 
 const db = await openDb();
 try {
-  const posts = new Map((await getUnreadPosts(db, values.since)).map((post) => [post.gid, post]));
-  const estimate = estimateCost([...posts.values()]);
+  const posts = await getUnreadPosts(db, values.since);
+  const estimate = estimateCost(posts);
   console.log(
-    `${posts.size} posts since ${values.since} to read with ${MODEL}. Likely cost about $${estimate.likely.toFixed(2)}. ` +
+    `${posts.length} posts since ${values.since} to read with ${MODEL}. Likely cost about $${estimate.likely.toFixed(2)}. ` +
       `It stops at $${maxCost.toFixed(2)}.`,
   );
   if (!values.yes) {
     console.log("Nothing was sent. Add --yes to run it.");
   } else {
-    let saved = 0;
-    let patches = 0;
-    const { cost, skipped } = await readPosts(new Anthropic(), [...posts.values()], {
+    const { saved, patches, cost, skipped } = await sortPosts(db, new Anthropic(), posts, {
       maxCost,
-      onResult: async (post, result) => {
-        if (!result.read) {
-          console.error(`No answer: ${post.game}: ${post.title} (${result.problem})`);
-          process.exitCode = 1;
-          return;
-        }
-        await savePostRead(db, posts.get(post.gid)!, result.read);
-        saved++;
-        if (result.read.isPatch) patches++;
+      onProblem: (problem) => {
+        console.error(problem);
+        process.exitCode = 1;
       },
     });
-    await indexPatches(db);
     console.log(`Read ${saved} posts: ${patches} patches, ${saved - patches} not. Cost: $${cost.toFixed(4)}.`);
     if (skipped > 0) console.log(`${skipped} are left because the cost limit was reached. Run it again to continue.`);
   }

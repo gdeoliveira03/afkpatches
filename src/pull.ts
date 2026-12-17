@@ -3,7 +3,7 @@
 
 import { readFile } from "node:fs/promises";
 import { openDb, saveGame, savePosts, type Game } from "./db.ts";
-import { fetchAllPosts } from "./steam.ts";
+import { fetchPosts } from "./steam.ts";
 
 const games = JSON.parse(await readFile(new URL("../games.json", import.meta.url), "utf8")) as Game[];
 const wanted = process.argv.slice(2).map(Number);
@@ -18,7 +18,7 @@ const db = await openDb();
 try {
   for (const game of selected) {
     try {
-      const { posts, expected } = await fetchAllPosts(game.appid);
+      const { posts, expected } = await fetchPosts(game.appid);
       await saveGame(db, game);
       const { added, edited } = await savePosts(db, posts);
       console.log(`${game.name}: ${posts.length} posts (${added} new, ${edited} edited)`);

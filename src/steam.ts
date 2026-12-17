@@ -16,6 +16,8 @@ export type Post = {
 export type PullResult = { posts: Post[]; expected: number };
 
 export type PullOptions = {
+  /** Leave out posts from before this. */
+  since?: Date;
   pageSize?: number;
   delayMs?: number;
   retryMs?: number;
@@ -33,9 +35,9 @@ type NewsItem = {
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Every announcement for a game, newest first, plus how many Steam says exist. */
-export async function fetchAllPosts(appid: number, options: PullOptions = {}): Promise<PullResult> {
-  const { pageSize = 200, delayMs = 300, retryMs = 1000, fetch: doFetch = fetch } = options;
+/** A game's announcements, newest first, plus how many Steam says exist in all. */
+export async function fetchPosts(appid: number, options: PullOptions = {}): Promise<PullResult> {
+  const { since, pageSize = 200, delayMs = 300, retryMs = 1000, fetch: doFetch = fetch } = options;
   const posts = new Map<string, Post>();
   let expected = 0;
   let endDate: number | undefined;
@@ -50,13 +52,14 @@ export async function fetchAllPosts(appid: number, options: PullOptions = {}): P
 
     const oldest = news.items.at(-1);
     if (!oldest || news.items.length < pageSize) break;
+    if (since && oldest.date * 1000 < since.getTime()) break;
 
     // The next page starts at the oldest date seen, so posts sharing that second aren't
     // skipped. The Map drops the overlap. Step back a second only if nothing was new.
     endDate = posts.size > sizeBefore ? oldest.date : oldest.date - 1;
   }
 
-  return { posts: [...posts.values()], expected };
+  return { posts: [...posts.values()].filter((post) => !since || post.postedAt >= since), expected };
 }
 
 async function fetchPage(

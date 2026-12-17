@@ -3,7 +3,7 @@
 
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { PGlite } from "@electric-sql/pglite";
+import type { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 import type { Post } from "./steam.ts";
 
@@ -82,6 +82,8 @@ function openServer(connectionString: string): Db {
 }
 
 async function openLocal(path: string): Promise<Db> {
+  // Only loaded when used, because it's big and servers with their own Postgres don't need it.
+  const { PGlite } = await import("@electric-sql/pglite");
   if (path.startsWith("memory://")) return wrapLocal(await PGlite.create(path));
   await mkdir(path, { recursive: true });
   const unlock = lock(`${path}.lock`);

@@ -13,6 +13,8 @@
     "build": "next build",
     "start": "next start",
     "pull": "node src/pull.ts",
+    "update": "node --env-file-if-exists=.env src/update.ts",
+    "build:nightly": "esbuild src/lambda.ts --bundle --platform=node --target=node26 --external:@electric-sql/pglite --external:pg-native --outfile=infra/build/index.js",
     "stats": "node src/stats.ts",
     "copy": "node --env-file-if-exists=.env src/copy.ts",
     "last-played": "node --env-file-if-exists=.env src/last-played.ts",
@@ -38,10 +40,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@aws-sdk/client-ssm": "^3.1192.0",
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   }
 }

@@ -94,19 +94,19 @@ export async function readPost(client: Anthropic, post: PostToRead, effort = DEF
   };
 }
 
-type ReadAllOptions = {
+type ReadAllOptions<P extends PostToRead> = {
   effort?: Effort;
   /** Stop starting new posts once this many dollars are spent. */
   maxCost: number;
   concurrency?: number;
-  onResult: (post: PostToRead, result: ReadResult) => void | Promise<void>;
+  onResult: (post: P, result: ReadResult) => void | Promise<void>;
 };
 
 /** Reads many posts. One failed post doesn't stop the rest. */
-export function readPosts(
+export function readPosts<P extends PostToRead>(
   client: Anthropic,
-  posts: PostToRead[],
-  { effort, maxCost, concurrency, onResult }: ReadAllOptions,
+  posts: P[],
+  { effort, maxCost, concurrency, onResult }: ReadAllOptions<P>,
 ): Promise<{ cost: number; skipped: number }> {
   return runWithinBudget(posts, async (post) => {
     const result = await readPost(client, post, effort).catch((error: unknown): ReadResult => {

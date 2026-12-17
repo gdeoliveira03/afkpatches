@@ -29,6 +29,12 @@ test("a copy keeps sorted posts sorted, and copying again picks up edits", async
     const [before, after] = await all();
     assert.deepEqual(after, before);
     assert.equal((await getUnreadPosts(to, "2000-01-01")).length, 1);
+
+    // The other database updates itself, so an older copy mustn't undo that.
+    await savePosts(to, [post("2", "edited there")]);
+    await copyDb(from, to);
+    const [kept] = await to.query<{ contents: string }>("SELECT contents FROM posts WHERE gid = '2'");
+    assert.equal(kept?.contents, "edited there");
   } finally {
     await from.close();
     await to.close();

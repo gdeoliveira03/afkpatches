@@ -22,6 +22,7 @@ Needs Node 24 or newer. Collecting posts needs no API key or database setup.
 npm install
 npm run pull             # every game in games.json
 npm run pull -- 252490   # just one, by Steam app ID
+npm run update           # get new posts and sort them, for at most $0.05 of AI
 npm run stats            # what's in the database
 npm run coverage         # which games still post patch notes on Steam
 npm run label            # label posts as patch or not, to score the classifier
@@ -92,7 +93,20 @@ If the server has an `ANTHROPIC_API_KEY`, each game page also has a question box
 
 The privacy page (`app/privacy/page.tsx`) describes afkpatches.vercel.app. If you host your own copy, change it to match your setup.
 
-Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. On Vercel, turn on system environment variables instead. `npm run copy` fills the online database from your local one, so you don't pay to sort the posts again.
+Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. On Vercel, turn on system environment variables instead. `npm run copy` fills the online database from your local one, so you don't pay to sort the posts again. It never replaces newer posts there with older ones.
+
+### Nightly update
+
+`npm run update` gets each game's new and edited posts, sorts them with Claude and makes them searchable. It needs an `ANTHROPIC_API_KEY` and stops at $0.05, which `--max-cost` changes. At about one new post a day for 12 games, sorting costs around a cent a month. If it stops partway, the next run picks up what's left. It exits with an error if anything went wrong, so cron or any other scheduler can run it.
+
+`infra/` runs it every night on AWS Lambda, set up with Terraform, and sends an email if 26 hours go by without a good run. To set it up with your own AWS account:
+
+1. In Parameter Store, in the region you'll use (`us-east-1` unless you change `region`), add two SecureString parameters: `/afkpatches/database-url` and `/afkpatches/anthropic-api-key`.
+2. Create `infra/terraform.tfvars` with `alert_email = "you@example.com"`. Git ignores it.
+3. Run `npm run build:nightly`, then `terraform init` and `terraform apply` in `infra/`.
+4. Click the link in the email AWS sends, or no alerts arrive. The alarm starts out on, until the first good run.
+
+After changing the code or `games.json`, repeat step 3. Terraform keeps its state in `infra/terraform.tfstate` on your computer, so don't delete it.
 
 ### Test posts
 
