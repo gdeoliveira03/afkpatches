@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "AFKPatches: game patch notes since you last played", template: "%s | AFKPatches" },
   description: "Pick a game and the day you last played. See the biggest changes since, each linked to its official post.",
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
