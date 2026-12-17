@@ -24,8 +24,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <footer>
           <p>
-            AI (Claude) picks out the changes and answers questions from official Steam posts. It can get them wrong, so check the linked post.
-            Patch notes belong to their publishers.
+            Summaries are AI-written from official Steam posts and can be wrong, so check the linked post. Patch notes belong to their
+            publishers.
           </p>
           <p>
             Free and <a href="https://github.com/gdeoliveira03/afkpatches">open source</a>. Not affiliated with Valve or Steam.

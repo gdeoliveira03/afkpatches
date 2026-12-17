@@ -11,14 +11,14 @@ export default function Privacy() {
     <>
       <section className="band">
         <h1>Privacy</h1>
-        <p>There are no accounts, ads, analytics or cookies. Last changed December 17, 2026.</p>
+        <p>There are no accounts, ads or cookies. Last changed December 17, 2026.</p>
       </section>
       <div className="brief prose">
         <section>
           <h2>When you ask a question</h2>
           <p>
-            We send your question, the game, the date you last played and parts of the patch notes to Anthropic, whose AI writes the
-            answer. We don&apos;t send your IP address, and we don&apos;t save your question or the answer. Leave personal details out of
+            Answers are written by Claude, an AI made by Anthropic, which also sorts the patch notes. We send Anthropic your question,
+            the game, the date you last played and parts of the patch notes. We don&apos;t send your IP address, and we don&apos;t save your question or the answer. Leave personal details out of
             your question.
           </p>
           <p>
@@ -40,6 +40,14 @@ export default function Privacy() {
           <p>
             Your key stays in your browser until you close the tab. It&apos;s sent to our server with each question so we can pass it to
             Anthropic. We don&apos;t save or log it, and we don&apos;t count those questions.
+          </p>
+        </section>
+        <section>
+          <h2>Counting visits</h2>
+          <p>
+            Vercel Web Analytics counts visits for us. For each page you open, it records the page, the site you came from, your rough
+            location (country, region and city), and your browser and device. It doesn&apos;t use cookies. It tells visitors apart with a
+            code that resets every day. <a href="https://vercel.com/docs/analytics/privacy-policy">Read how Vercel handles this data</a>.
           </p>
         </section>
         <section>

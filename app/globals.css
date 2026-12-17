@@ -96,7 +96,6 @@ button:active { background: #dfa22e; }
 .own-key summary { width: fit-content; padding-block: 0.375rem; color: var(--quiet); }
 .own-key input { margin-block: 0.375rem; }
 .own-key p { color: var(--quiet); }
-.ask-privacy { margin-top: 0.5rem; color: var(--quiet); font-size: 0.875rem; }
 .ask-progress { margin-top: 1rem; color: var(--quiet); }
 .ask-problem { margin: 1rem 0 0; }
 .answer { margin-top: 1.5rem; }
