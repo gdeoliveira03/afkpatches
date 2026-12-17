@@ -11,10 +11,10 @@ import { z } from "zod";
 import { checkAnswer, type Answer, type Citation } from "./claim-check.ts";
 import { MODEL, costOf, readReply, type Effort } from "./claude.ts";
 import type { Db, Game } from "./db.ts";
-import { TOOLS, createPatchTools, type PatchTools } from "./patch-tools.ts";
+import { TOOLS, createPatchTools, describeCall, type Line, type PatchTools } from "./patch-tools.ts";
 
 /** Raise this after changing the prompt or the tools, so scores say what they measured. */
-export const AGENT_VERSION = 8;
+export const AGENT_VERSION = 9;
 export const AGENT_EFFORT: Effort = "low";
 const MAX_STEPS = 8;
 const MAX_TOKENS = 4000;
@@ -59,7 +59,20 @@ export type Question = {
 /** `answer` is null when Claude gave no usable one. It still costs money, so `cost` is set. */
 export type AskResult = { cost: number; searches: string[] } & ({ answer: Answer } | { answer: null; problem: string });
 
-export async function ask(client: Anthropic, db: Db, asked: Question, effort = AGENT_EFFORT): Promise<AskResult> {
+export type Progress = {
+  /** Dollars spent so far. */
+  cost: number;
+  /** What comes next, like `Searching for "elevator speed"`. */
+  doing: string;
+};
+type AskOptions = { effort?: Effort; onProgress?: (progress: Progress) => void };
+
+export async function ask(
+  client: Anthropic,
+  db: Db,
+  asked: Question,
+  { effort = AGENT_EFFORT, onProgress }: AskOptions = {},
+): Promise<AskResult> {
   const tools = createPatchTools(db, asked.game.appid);
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: userMessage(asked) }];
   const searches: string[] = [];
@@ -83,6 +96,7 @@ export async function ask(client: Anthropic, db: Db, asked: Question, effort = A
     if (response.stop_reason === "end_turn") {
       const draft = readAnswer(response, tools.shown);
       if (!draft) return { answer: null, problem: "the answer wasn't in the expected format", cost, searches };
+      onProgress?.({ cost, doing: "Checking the answer against the patch notes" });
       const { answer, cost: checkCost } = await checkAnswer(client, asked.question, draft);
       cost += checkCost;
       return answer ? { answer, cost, searches } : { answer, problem: "the answer couldn't be checked", cost, searches };
@@ -93,6 +107,7 @@ export async function ask(client: Anthropic, db: Db, asked: Question, effort = A
 
     const calls = response.content.filter((block) => block.type === "tool_use");
     searches.push(...calls.map((call) => `${call.name} ${JSON.stringify(call.input)}`));
+    onProgress?.({ cost, doing: describeCall(calls[0]!) });
     const results: Anthropic.ToolResultBlockParam[] = [];
     // One at a time, so the tools' limit on how much text they return holds.
     for (const call of calls) {
@@ -115,9 +130,12 @@ function readAnswer(response: Anthropic.Message, shown: PatchTools["shown"]): An
 function cite(lines: number[], shown: PatchTools["shown"]): Citation[] {
   const found = [...new Set(lines)].sort((a, b) => a - b).flatMap((number) => shown.get(number) ?? []);
   return [...Map.groupBy(found, (line) => line.patch).entries()]
-    // Two searches can return the same line under different numbers.
-    .map(([patch, cited]) => ({ ...patch, quote: [...new Set(cited.map((line) => line.text))].join("\n") }));
+    .map(([patch, cited]) => ({ ...patch, quote: cited.filter(isNew).map((line) => line.text).join("\n") }));
 }
+
+/** Two searches can return the same line. Inside one piece, a repeated line is part of the notes. */
+const isNew = ({ text, piece }: Line, _: number, cited: Line[]) =>
+  cited.find((line) => line.text === text)!.piece === piece;
 
 const userMessage = ({ game, question, lastPlayed }: Question) =>
   [

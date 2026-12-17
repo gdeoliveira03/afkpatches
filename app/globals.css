@@ -15,6 +15,7 @@
   --warning-line: light-dark(#e3bd65, #6b5420);
   --danger: #ffd0c4;
   --field-line: light-dark(transparent, #7f9b92);
+  --control-line: light-dark(#75877f, #7f9b92);
   --page: 46rem;
 }
 
@@ -83,6 +84,24 @@ button:active { background: #dfa22e; }
 .warning li { padding-block: 0.1875rem; }
 .warning + section { margin-top: 2rem; }
 
+.ask label { display: block; margin-top: 0.25rem; color: var(--quiet); }
+.ask input {
+  width: 100%; height: 3rem; padding: 0 0.75rem; border: 1px solid var(--control-line); border-radius: 8px;
+  background: var(--raised); color: var(--text); font: 400 1rem var(--font), system-ui, sans-serif;
+}
+.ask-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; margin-top: 0.75rem; }
+.ask button { min-width: 6rem; }
+.ask button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.own-key { margin-top: 0.25rem; font-size: 0.875rem; }
+.own-key summary { width: fit-content; padding-block: 0.375rem; color: var(--quiet); }
+.own-key input { margin-block: 0.375rem; }
+.own-key p { color: var(--quiet); }
+.ask-progress { margin-top: 1rem; color: var(--quiet); }
+.ask-problem { margin: 1rem 0 0; }
+.answer { margin-top: 1.5rem; }
+.answer h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; }
+.answer > p { margin-top: 0.75rem; }
+
 .highlights { margin-top: 0.5rem; }
 .highlights li { padding-block: 1.125rem; border-bottom: 1px solid var(--line); }
 .highlights li > p:first-child { font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
@@ -90,7 +109,7 @@ button:active { background: #dfa22e; }
 .source { margin-top: 0.375rem; }
 summary { cursor: pointer; }
 .highlights summary { width: fit-content; padding-block: 0.25rem; color: var(--quiet); font-size: 0.875rem; }
-blockquote { padding: 0.25rem 0 0.25rem 1rem; color: var(--quiet); font-size: 0.9375rem; }
+blockquote { padding: 0.25rem 0 0.25rem 1rem; color: var(--quiet); font-size: 0.9375rem; white-space: pre-line; }
 blockquote::before { content: "\201C"; }
 blockquote::after { content: "\201D"; }
 

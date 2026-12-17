@@ -7,6 +7,8 @@ import type { ListedGame } from "../../../src/games.ts";
 import { getGameBrief, getGames } from "../../data.ts";
 import { isoDay, longDate, monthsAgo, shortDate } from "../../dates.ts";
 import { Picker } from "../../picker.tsx";
+import { Ask } from "./ask.tsx";
+import { Source } from "./source.tsx";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -77,6 +79,10 @@ export default async function GamePage(props: Props) {
 
       <div className="brief">
         <Warnings brief={brief} />
+        {process.env.ANTHROPIC_API_KEY && (
+          // A new date or game starts over, because the last answer was about the old one.
+          <Ask key={`${game.slug} ${since}`} game={{ appid: game.appid, name: game.name }} since={since ?? undefined} />
+        )}
         {brief.patches.length === 0 ? (
           <section className="empty">
             <h2>No changes found</h2>
@@ -95,13 +101,7 @@ export default async function GamePage(props: Props) {
                 {brief.highlights.map(({ summary, quote, source }, i) => (
                   <li key={i}>
                     <p>{summary}</p>
-                    <p className="source">
-                      <a href={source.url}>{source.title}</a>, {shortDate(source.postedAt)}
-                    </p>
-                    <details>
-                      <summary>Original words</summary>
-                      <blockquote>{quote}</blockquote>
-                    </details>
+                    <Source {...source} quote={quote} />
                   </li>
                 ))}
               </ol>

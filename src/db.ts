@@ -50,6 +50,17 @@ const SCHEMA = [
     post_changed_at timestamptz NOT NULL,
     PRIMARY KEY (gid, position)
   )`,
+  // What questions on the site have cost, and how many each visitor asked today. See allowance.ts.
+  `CREATE TABLE IF NOT EXISTS spending (
+    month text PRIMARY KEY,
+    dollars numeric NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS visitor_questions (
+    day date,
+    visitor text,
+    asked integer NOT NULL,
+    PRIMARY KEY (day, visitor)
+  )`,
   `CREATE INDEX IF NOT EXISTS posts_by_game_and_date ON posts (appid, posted_at DESC)`,
 ];
 

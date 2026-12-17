@@ -7,7 +7,7 @@ import { listGames } from "../src/games.ts";
 // open once.
 const shared = globalThis as { afkpatchesDb?: Promise<Db> };
 
-function getDb(): Promise<Db> {
+export function getDb(): Promise<Db> {
   shared.afkpatchesDb ??= openDb().catch((error: unknown) => {
     shared.afkpatchesDb = undefined;
     throw error;

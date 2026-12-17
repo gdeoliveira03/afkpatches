@@ -47,7 +47,8 @@ export const TOOLS: Anthropic.Tool[] = [
 ];
 
 type ToolResult = { content: string; is_error?: boolean };
-type Line = { patch: SourceWithId; text: string };
+/** `piece` counts the pieces of notes returned so far. Two pieces can have the same line. */
+export type Line = { patch: SourceWithId; text: string; piece: number };
 
 export type PatchTools = {
   run(name: string, input: unknown): Promise<ToolResult>;
@@ -59,14 +60,16 @@ export function createPatchTools(db: Db, appid: number): PatchTools {
   const shown = new Map<number, Line>();
   const patchesById = new Map<string, SourceWithId>();
   let textLeft = MAX_TEXT;
+  let piece = 0;
 
   /** The notes with a number in front of each line, under a heading that names the patch. */
   const notes = ({ gid, title, url, postedAt }: SourceWithId, text: string): string => {
     const patch = patchesById.get(gid) ?? { gid, title, url, postedAt };
     patchesById.set(gid, patch);
+    piece++;
     const lines = text.split("\n").filter((line) => line.trim() !== "").map((line) => {
       const number = shown.size + 1;
-      shown.set(number, { patch, text: line });
+      shown.set(number, { patch, text: line, piece });
       return `${number}: ${line}`;
     });
     return [`Patch ${gid} | ${isoDay(postedAt)} | ${title}`, ...lines].join("\n");
@@ -132,6 +135,13 @@ export function createPatchTools(db: Db, appid: number): PatchTools {
       }
     },
   };
+}
+
+/** For the person waiting. The model's input may not be valid, so this can't rely on it. */
+export function describeCall({ name, input }: Pick<Anthropic.ToolUseBlock, "name" | "input">): string {
+  const search = Search.safeParse(input);
+  if (name === "search_patches" && search.success) return `Searching for "${search.data.query}"`;
+  return name === "list_patches_since" ? "Listing the updates" : "Reading the patch notes";
 }
 
 const failed = (message: string): ToolResult => ({ content: message, is_error: true });

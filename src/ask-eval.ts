@@ -71,7 +71,7 @@ const { cost, skipped } = await runWithinBudget(questions, async (question) => {
   if (!game) throw new Error(`${question.game} isn't in the database. Run "npm run pull" first.`);
   const result: Result = { question, answer: null, problem: null, mistake: null, verdicts: [], searches: [], agentCost: 0, judgeCost: 0 };
   try {
-    const asked = await ask(client, db, { ...question, game }, effort);
+    const asked = await ask(client, db, { ...question, game }, { effort });
     result.agentCost = asked.cost;
     result.searches = asked.searches;
     if (asked.answer) {

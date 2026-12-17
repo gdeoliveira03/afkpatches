@@ -9,6 +9,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { estimateCost, readPosts } from "./classifier.ts";
 import { MODEL, explainFailure } from "./claude.ts";
 import { openDb } from "./db.ts";
+import { indexPatches } from "./passages.ts";
 import { getUnreadPosts, savePostRead } from "./post-reads.ts";
 
 const threeYearsAgo = new Date();
@@ -49,6 +50,7 @@ try {
         if (result.read.isPatch) patches++;
       },
     });
+    await indexPatches(db);
     console.log(`Read ${saved} posts: ${patches} patches, ${saved - patches} not. Cost: $${cost.toFixed(4)}.`);
     if (skipped > 0) console.log(`${skipped} are left because the cost limit was reached. Run it again to continue.`);
   }

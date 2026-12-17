@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <main>{children}</main>
         <footer>
           <p>
-            AI (Claude) picks out the changes from official Steam posts and can get them wrong, so check the linked post.
+            AI (Claude) picks out the changes and answers questions from official Steam posts. It can get them wrong, so check the linked post.
             Patch notes belong to their publishers.
           </p>
           <p>

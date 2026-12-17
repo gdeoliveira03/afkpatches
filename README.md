@@ -67,7 +67,7 @@ That's a small test, and most of its labels came from the same family of AI mode
 
 ### Questions
 
-`npm run ask -- <game> "<question>"` answers from that game's patches. Add `--since <YYYY-MM-DD>` to say when you last played. It needs an Anthropic API key in `.env`, sends the question right away, and prints what it cost. It isn't on the web page yet.
+`npm run ask -- <game> "<question>"` answers from that game's patches. Add `--since <YYYY-MM-DD>` to say when you last played. It needs an Anthropic API key in `.env`, sends the question right away, and prints what it cost.
 
 Claude Haiku 5.5 looks things up with three tools: search the notes, list the patches since a date, and read one patch. It only sees one game's patches. Every line it reads has a number, and every claim must list the lines that prove it, so the quotes and links come from the database, not from the model. A claim with no lines is dropped. A second request then sees only the answer and those lines, and cuts whatever they don't show. If nothing is left, the answer is "the patch notes don't cover this".
 
@@ -87,6 +87,8 @@ It's a small test, and an AI wrote the questions and checked the claims, so trea
 ### Web page
 
 The page shows the same brief as the command, with a link you can share for each game and date. It's empty until you've run `npm run pull` and `npm run classify -- --yes`, which needs an Anthropic API key. Dates are in UTC.
+
+If the server has an `ANTHROPIC_API_KEY`, each game page also has a question box. Each visitor gets 10 questions a day, and the site stops answering once it has spent $10 in a month. Both limits are in `src/allowance.ts`. Visitors can go past them with their own Anthropic key, which is used for that question and never stored on the server. Visitors are counted by a scrambled version of their IP address that changes every day. The daily limit trusts the `X-Forwarded-For` header, so put the page behind a proxy that sets it, as Vercel does.
 
 Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. On Vercel, turn on system environment variables instead. `npm run copy` fills the online database from your local one, so you don't pay to sort the posts again.
 

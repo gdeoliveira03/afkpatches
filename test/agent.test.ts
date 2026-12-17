@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import Anthropic from "@anthropic-ai/sdk";
-import { ask } from "../src/agent.ts";
+import { ask, type Progress } from "../src/agent.ts";
 import { openDb, saveGame, savePosts } from "../src/db.ts";
 import { indexPatches } from "../src/passages.ts";
 import { getUnreadPosts, savePostRead } from "../src/post-reads.ts";
@@ -33,7 +33,7 @@ async function play(replies: Reply[], question = "Is the bow weaker?") {
       postedAt: new Date("2026-03-01T12:00:00Z"), steamPatchTag: true,
     })));
     // The older one matches "arrow" better.
-    await savePosts(db, [["8", "2025-01-01", "Arrow speed and arrow range are higher"], ["9", "2025-06-01", "Arrow speed is back to normal, plus many small fixes"]]
+    await savePosts(db, [["7", "2024-01-01", "Axe\nNew\nSpear\nNew"], ["8", "2025-01-01", "Arrow speed and arrow range are higher"], ["9", "2025-06-01", "Arrow speed is back to normal, plus many small fixes"]]
       .map(([gid, day, contents]) => ({
         gid: gid!, appid: 7, title: `Patch ${gid}`, url: `https://example.test/${gid}`, contents: contents!,
         postedAt: new Date(`${day}T12:00:00Z`), steamPatchTag: true,
@@ -57,8 +57,9 @@ async function play(replies: Reply[], question = "Is the bow weaker?") {
         });
       },
     });
-    const result = await ask(client, db, { game, question, lastPlayed: "2026-01-01" });
-    return { result, sent };
+    const progress: Progress[] = [];
+    const result = await ask(client, db, { game, question, lastPlayed: "2026-01-01" }, { onProgress: (next) => progress.push(next) });
+    return { result, sent, progress };
   } finally {
     await db.close();
   }
@@ -71,7 +72,7 @@ const bowSearch = { content: [use("search_patches", { query: "bow", since: null,
 
 test("looks up the notes, then answers with the exact lines and the official link", async () => {
   const thinking = { type: "thinking", thinking: "", signature: "s" };
-  const { result, sent } = await play([
+  const { result, sent, progress } = await play([
     { content: [thinking, ...bowSearch.content] },
     reply(true, [{ text: "Bow damage went down 10%.", lines: [2, 1, 2] }], "The notes don't say why. It was patch 3."),
     checked(["Bow damage went down 10%."], "The notes don't say why."),
@@ -84,6 +85,10 @@ test("looks up the notes, then answers with the exact lines and the official lin
   });
   // Three times 1000 new, 400 saved at 1.25 and 1000 reused at 0.1, at $0.10/M, plus 200 out at $0.50/M.
   assert.equal(result.cost.toFixed(6), "0.000780");
+  assert.deepEqual(progress.map(({ cost, doing }) => [cost.toFixed(6), doing]), [
+    ["0.000260", 'Searching for "bow"'],
+    ["0.000520", "Checking the answer against the patch notes"],
+  ]);
 
   assert.match(String(sent[0]!.messages[0]!.content), /Test Game[^]*2026-01-01[^]*Is the bow weaker\?/);
   // Claude's API rejects thinking that was changed or left out.
@@ -123,6 +128,11 @@ test("the claim check sees only the claims and their lines, and what it cuts is 
 test("two searches that return the same line don't repeat it in the quote", async () => {
   const { result } = await play([bowSearch, bowSearch, reply(true, [{ text: "The bow is weaker.", lines: [2, 5] }]), checked(["The bow is weaker."])]);
   assert.equal(result.answer?.claims[0]?.citations[0]?.quote, "- Bow damage reduced by 10%");
+
+  // But a line the notes repeat, like a word in a table, stays.
+  const axeSearch = { content: [use("search_patches", { query: "axe", since: null, until: null })] };
+  const table = await play([axeSearch, reply(true, [{ text: "Axe and spear are new.", lines: [1, 2, 3, 4] }]), checked(["Axe and spear are new."])]);
+  assert.equal(table.result.answer?.claims[0]?.citations[0]?.quote, "Axe\nNew\nSpear\nNew");
 });
 
 test("tools only show this game, and a bad request gets an explanation instead of a crash", async () => {
