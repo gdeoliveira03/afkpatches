@@ -28,6 +28,8 @@ npm run label            # label posts as patch or not, to score the classifier
 npm run eval             # what scoring the classifier would cost
 npm run classify         # what sorting your stored posts would cost
 npm run brief -- rust 2026-06-01   # the biggest changes since that day
+npm run ask -- rust "are workbenches still needed?"   # an answer from the patch notes
+npm run ask:eval         # what scoring the answers would cost
 npm run dev              # the web page, at http://localhost:3000
 npm run copy             # copy your local database to the Postgres in COPY_TO_URL
 npm test
@@ -57,11 +59,30 @@ On the 74 labeled posts kept for the final score:
 
 That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. Both halves' scores and mistakes are in `evals/patch-scores.json`.
 
-`npm run eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
+`npm run eval`, `npm run ask:eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
 
 ### Briefs
 
 `npm run brief -- <game> <YYYY-MM-DD>` shows up to 10 of the biggest changes since that day, each with a link to its official post. Add `--all` for every change. It only uses posts that `npm run classify` has already sorted, so it calls no AI. Some games keep the full notes for big updates on their own site, so the brief links those updates and warns that changes may be missing.
+
+### Questions
+
+`npm run ask -- <game> "<question>"` answers from that game's patches. Add `--since <YYYY-MM-DD>` to say when you last played. It needs an Anthropic API key in `.env`, sends the question right away, and prints what it cost. It isn't on the web page yet.
+
+Claude Haiku 5.5 looks things up with three tools: search the notes, list the patches since a date, and read one patch. It only sees one game's patches. Every line it reads has a number, and every claim must list the lines that prove it, so the quotes and links come from the database, not from the model. A claim with no lines is dropped. A second request then sees only the answer and those lines, and cuts whatever they don't show. If nothing is left, the answer is "the patch notes don't cover this".
+
+`evals/questions.json` has 60 test questions, written by AI (Claude) from the real notes. The notes don't answer 10 of them, so the right response is to say so. `npm run ask:eval -- --yes` checks three things: whether the agent answered or declined correctly, whether it cited a right patch and gave the key facts, and, using Claude Sonnet 5.5, whether the cited lines back up each claim. The questions are split into tuning and final halves like the posts below.
+
+Scores on the final half, run once on 2026-12-17:
+
+| | Score |
+| --- | --- |
+| Answered right | 25 of 25 |
+| Declined when the notes don't say | 4 of 5 |
+| Claims backed by their source | 55 of 56 |
+| Cost per question | $0.0017 |
+
+It's a small test, and an AI wrote the questions and checked the claims, so treat the scores as a rough guide. Both halves are in `evals/question-scores.json`.
 
 ### Web page
 

@@ -1,0 +1,54 @@
+{
+  "tuning": {
+    "date": "2026-12-17",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "agentVersion": 7,
+    "judge": "claude-sonnet-5-5",
+    "notesUntil": "2026-12-15",
+    "costDollars": 0.1499,
+    "answered": {
+      "right": 25,
+      "of": 25
+    },
+    "declined": {
+      "right": 5,
+      "of": 5
+    },
+    "claims": {
+      "supported": 52,
+      "of": 52
+    },
+    "costPerQuestion": 0.0016151358333333335,
+    "wrong": []
+  },
+  "final": {
+    "date": "2026-12-17",
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "agentVersion": 8,
+    "judge": "claude-sonnet-5-5",
+    "notesUntil": "2026-12-15",
+    "costDollars": 0.157,
+    "answered": {
+      "right": 25,
+      "of": 25
+    },
+    "declined": {
+      "right": 4,
+      "of": 5
+    },
+    "claims": {
+      "supported": 55,
+      "of": 56
+    },
+    "costPerQuestion": 0.0016560653333333338,
+    "wrong": [
+      {
+        "game": "Elden Ring",
+        "question": "Did they add an easy mode?",
+        "mistake": "answered a question the notes don't cover"
+      }
+    ]
+  }
+}

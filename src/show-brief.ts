@@ -5,14 +5,15 @@
 
 import { parseArgs } from "node:util";
 import { getBrief, type Brief } from "./brief.ts";
-import { openDb, type Game } from "./db.ts";
+import { openDb } from "./db.ts";
+import { findGame } from "./games.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: { all: { type: "boolean", default: false } },
 });
 const since = positionals.pop();
-const wanted = positionals.join(" ").toLowerCase();
+const wanted = positionals.join(" ");
 if (!since || !wanted) {
   console.error("Usage: npm run brief -- <game> <YYYY-MM-DD> [--all]");
   process.exit(1);
@@ -22,13 +23,8 @@ const day = (date: Date) => date.toISOString().slice(0, 10);
 
 const db = await openDb();
 try {
-  const games = await db.query<Game>("SELECT appid, name FROM games ORDER BY name");
-  const matches = games.filter((game) => String(game.appid) === wanted || game.name.toLowerCase().includes(wanted));
-  if (matches.length !== 1) {
-    const found = matches.length > 0 ? matches : games;
-    throw new RangeError(`Pick one game: ${found.map((game) => game.name).join(", ")}`);
-  }
-  print((await getBrief(db, matches[0]!.appid, since))!);
+  const game = await findGame(db, wanted);
+  print((await getBrief(db, game.appid, since))!);
 } catch (error) {
   if (!(error instanceof RangeError)) throw error;
   console.error(error.message);

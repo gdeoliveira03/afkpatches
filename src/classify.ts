@@ -6,7 +6,8 @@
 
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { MODEL, estimateCost, explainFailure, readPosts } from "./classifier.ts";
+import { estimateCost, readPosts } from "./classifier.ts";
+import { MODEL, explainFailure } from "./claude.ts";
 import { openDb } from "./db.ts";
 import { getUnreadPosts, savePostRead } from "./post-reads.ts";
 

@@ -2,6 +2,7 @@
 
 import { copyDb } from "./copy-db.ts";
 import { openDb } from "./db.ts";
+import { indexPatches } from "./passages.ts";
 
 const target = process.env.COPY_TO_URL;
 if (!target || !/^postgres(ql)?:/.test(target)) {
@@ -14,6 +15,7 @@ try {
   const to = await openDb(target);
   try {
     const { games, posts, post_reads } = await copyDb(from, to);
+    await indexPatches(to);
     console.log(`Copied ${games} games, ${posts} posts and ${post_reads} sorted posts.`);
   } finally {
     await to.close();

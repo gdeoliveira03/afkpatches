@@ -1,0 +1,734 @@
+{
+  "notesUntil": "2026-12-15",
+  "writtenBy": "AI (Claude)",
+  "questions": [
+    {
+      "half": "tuning",
+      "game": "Baldur's Gate 3",
+      "question": "Is my Shadow Blade build still good?",
+      "lastPlayed": "2025-04-20",
+      "answerable": true,
+      "sources": [
+        "1798454487574630"
+      ],
+      "mentions": [
+        "advantage"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Elden Ring",
+      "question": "I only have a few Scadutree Fragments. Did they change how much those help?",
+      "lastPlayed": "2024-06-21",
+      "answerable": true,
+      "sources": [
+        "5842939267306109180"
+      ],
+      "mentions": [
+        "first half|early|earlier"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Baldur's Gate 3",
+      "question": "Did they change how Tavern Brawler works in Honour Mode?",
+      "answerable": true,
+      "sources": [
+        "1798454487574630"
+      ],
+      "mentions": [
+        "Elemental Cleaver"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Stardew Valley",
+      "question": "Are legendary fish ponds worth it now?",
+      "lastPlayed": "2024-11-10",
+      "answerable": true,
+      "sources": [
+        "1786573930663336"
+      ],
+      "mentions": [
+        "more often|higher|more frequent"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "No Man's Sky",
+      "question": "Can I move my PS5 save to PC?",
+      "lastPlayed": "2024-09-01",
+      "answerable": true,
+      "sources": [
+        "1801617199359594"
+      ],
+      "mentions": [
+        "cross-?save"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Stardew Valley",
+      "question": "Can I turn off the gold clock?",
+      "answerable": true,
+      "sources": [
+        "5759616966669183785"
+      ],
+      "mentions": [
+        "on or off|turn|toggle|switch"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "Is road sign armour on my horse still as good for protecting me?",
+      "lastPlayed": "2026-10-01",
+      "answerable": true,
+      "sources": [
+        "1851095567574560"
+      ],
+      "mentions": [
+        "35 ?%"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Baldur's Gate 3",
+      "question": "What happens if I long rest using only alcohol?",
+      "answerable": true,
+      "sources": [
+        "8033928544495787090"
+      ],
+      "mentions": [
+        "Hungover",
+        "10 turns|ten turns"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "What are the biggest things I missed?",
+      "lastPlayed": "2026-09-01",
+      "answerable": true,
+      "sources": [
+        "1842846814444168",
+        "1845383656383226",
+        "1848664643342609",
+        "1851095567574560"
+      ],
+      "mentions": []
+    },
+    {
+      "half": "tuning",
+      "game": "Dota 2",
+      "question": "Do I have to queue for both hard support and offlane to save my role queue games?",
+      "lastPlayed": "2026-05-01",
+      "answerable": true,
+      "sources": [
+        "1836506165566626"
+      ],
+      "mentions": [
+        "one"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "Do I still need blueprint fragments to craft a level 2 workbench?",
+      "lastPlayed": "2025-12-01",
+      "answerable": true,
+      "sources": [
+        "1848664643342609"
+      ],
+      "mentions": [
+        "no longer|not need|don't need|removed"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Dota 2",
+      "question": "Will Dota keep running on my really old graphics card?",
+      "answerable": true,
+      "sources": [
+        "1827626365766968"
+      ],
+      "mentions": [
+        "DirectX ?11|DX11"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "No Man's Sky",
+      "question": "Is there a gravity gun now?",
+      "answerable": true,
+      "sources": [
+        "1824459501603895"
+      ],
+      "mentions": [
+        "Gravitino Coil"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Overwatch",
+      "question": "Do I still have to grind the battle pass to unlock new heroes?",
+      "lastPlayed": "2024-01-15",
+      "answerable": true,
+      "sources": [
+        "7309977427453806852",
+        "6474562312196178586",
+        "6474562312200414955"
+      ],
+      "mentions": [
+        "no longer|no\\b|don't|immediately"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Overwatch",
+      "question": "How long will 6v6 role queue stay in competitive?",
+      "answerable": true,
+      "sources": [
+        "1851095567592703"
+      ],
+      "mentions": [
+        "four|\\b4\\b"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Elden Ring",
+      "question": "Which new starting classes were added?",
+      "answerable": true,
+      "sources": [
+        "1842212951300120",
+        "1842212951303612"
+      ],
+      "mentions": [
+        "Idus Knight",
+        "Heavy Knight"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Elden Ring",
+      "question": "Does Revered Spirit Ash Blessing make my Mimic Tear hit harder?",
+      "answerable": true,
+      "sources": [
+        "5963413094366301750"
+      ],
+      "mentions": [
+        "exclud|except|not|n't"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "How many wooden barricades can I stack now?",
+      "answerable": true,
+      "sources": [
+        "1811772772482748"
+      ],
+      "mentions": [
+        "\\b3\\b|three"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "Are elevators still painfully slow?",
+      "lastPlayed": "2024-10-01",
+      "answerable": true,
+      "sources": [
+        "1815580768269579",
+        "1784506359251489"
+      ],
+      "mentions": [
+        "5 ?m/s|5 met"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Cyberpunk 2077",
+      "question": "Can I shoot two pistols at once now?",
+      "lastPlayed": "2025-01-01",
+      "answerable": true,
+      "sources": [
+        "1847286114029307"
+      ],
+      "mentions": [
+        "Double Trouble"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Path of Exile",
+      "question": "Can I still find the Necropolis league uniques?",
+      "lastPlayed": "2024-05-01",
+      "answerable": true,
+      "sources": [
+        "5969041959959080980"
+      ],
+      "mentions": [
+        "core drop pool|core pool|drop pool"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Path of Exile",
+      "question": "What happened to tier 17 maps?",
+      "lastPlayed": "2025-08-01",
+      "answerable": true,
+      "sources": [
+        "1825727806708676"
+      ],
+      "mentions": [
+        "Nightmare Map"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Elden Ring",
+      "question": "What changed about the Carian Sorcery Sword this year?",
+      "lastPlayed": "2026-01-01",
+      "answerable": true,
+      "sources": [
+        "1842212951300120"
+      ],
+      "mentions": [
+        "all damage types|every damage type"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Stardew Valley",
+      "question": "How many legendary fish can live in one pond?",
+      "answerable": true,
+      "sources": [
+        "6146943657174036265"
+      ],
+      "mentions": [
+        "\\bone\\b|\\b1\\b"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Deep Rock Galactic",
+      "question": "What changed for the Cluster Charges overclock after season 5 launched?",
+      "answerable": true,
+      "sources": [
+        "5759622039979848497"
+      ],
+      "mentions": [
+        "\\b2\\b|two"
+      ]
+    },
+    {
+      "half": "tuning",
+      "game": "Rust",
+      "question": "How much does the Premium subscription cost each month?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "tuning",
+      "game": "Baldur's Gate 3",
+      "question": "Did they raise the level cap above 12?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "tuning",
+      "game": "Deep Rock Galactic",
+      "question": "Which class is the new fifth dwarf?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "tuning",
+      "game": "Stardew Valley",
+      "question": "When does version 1.7 come out?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "tuning",
+      "game": "Cyberpunk 2077",
+      "question": "When is co-op multiplayer coming?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "Baldur's Gate 3",
+      "question": "My friend plays on PS5 and I'm on PC. Can we play together?",
+      "lastPlayed": "2024-06-01",
+      "answerable": true,
+      "sources": [
+        "1796631172407499",
+        "1799817379628890",
+        "1784506358983905",
+        "1789580505469877"
+      ],
+      "mentions": [
+        "cross-?play|cross-?platform"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Hades II",
+      "question": "I finished the story. Is there any way to see the true ending again?",
+      "answerable": true,
+      "sources": [
+        "1815034432912036",
+        "1814309641449316"
+      ],
+      "mentions": [
+        "Returning to a Real Possibility"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Stardew Valley",
+      "question": "Does farming count toward mastery?",
+      "answerable": true,
+      "sources": [
+        "5762994032391918138",
+        "5759616966669183785"
+      ],
+      "mentions": [
+        "50 ?%|half"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Cyberpunk 2077",
+      "question": "I used FSR 3 upscaling. Why can't I find it in the settings anymore?",
+      "answerable": true,
+      "sources": [
+        "1847286114029307"
+      ],
+      "mentions": [
+        "no longer|removed|not included"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Elden Ring",
+      "question": "Is the final boss of Shadow of the Erdtree any easier than at launch?",
+      "lastPlayed": "2024-07-01",
+      "answerable": true,
+      "sources": [
+        "6250522009509658757"
+      ],
+      "mentions": [
+        "decreas|reduc|lower|less"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Stardew Valley",
+      "question": "I lost a unique item. Can I get it back?",
+      "lastPlayed": "2024-05-01",
+      "answerable": true,
+      "sources": [
+        "6146943657174036265"
+      ],
+      "mentions": [
+        "secret woods"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Dota 2",
+      "question": "What is Madstone used for?",
+      "answerable": true,
+      "sources": [
+        "1792116353143320"
+      ],
+      "mentions": [
+        "neutral"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Deep Rock Galactic",
+      "question": "What is the Ossuary Depths?",
+      "lastPlayed": "2025-09-01",
+      "answerable": true,
+      "sources": [
+        "1823191198603210",
+        "1821922921812632"
+      ],
+      "mentions": [
+        "biome|region"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Deep Rock Galactic",
+      "question": "Does the Supercell grenade launcher still scare enemies?",
+      "answerable": true,
+      "sources": [
+        "1851729137114455"
+      ],
+      "mentions": [
+        "no longer|doesn't|does not"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "No Man's Sky",
+      "question": "I'm coming back after a break. What's new?",
+      "lastPlayed": "2026-01-15",
+      "answerable": true,
+      "sources": [
+        "1847920302231131",
+        "1843481262688949",
+        "1829528821304264",
+        "1824459501603895"
+      ],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "Path of Exile",
+      "question": "Can I change my Bloodline ascendancy without paying?",
+      "answerable": true,
+      "sources": [
+        "1814309641585549"
+      ],
+      "mentions": [
+        "free"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Hades II",
+      "question": "Does it run natively on my M2 MacBook?",
+      "answerable": true,
+      "sources": [
+        "6212244583172695873",
+        "6212244583172695508"
+      ],
+      "mentions": [
+        "M1"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Cyberpunk 2077",
+      "question": "Is there a limit on cyberware capacity?",
+      "answerable": true,
+      "sources": [
+        "5582843074936820948"
+      ],
+      "mentions": [
+        "450"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Dota 2",
+      "question": "Where did the wisdom runes go?",
+      "lastPlayed": "2025-01-01",
+      "answerable": true,
+      "sources": [
+        "1792116353143320"
+      ],
+      "mentions": [
+        "shrine"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "No Man's Sky",
+      "question": "Can I run more than one settlement?",
+      "lastPlayed": "2025-01-01",
+      "answerable": true,
+      "sources": [
+        "1801617199359594"
+      ],
+      "mentions": [
+        "multiple|more than one|several"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Cyberpunk 2077",
+      "question": "What new quests and weapons have been added?",
+      "lastPlayed": "2026-01-01",
+      "answerable": true,
+      "sources": [
+        "1847286114029307"
+      ],
+      "mentions": [
+        "Clampdown|Welcome to Paradise"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Overwatch",
+      "question": "How many competitive points do I get for a win?",
+      "answerable": true,
+      "sources": [
+        "1800357164361035"
+      ],
+      "mentions": [
+        "\\b20\\b"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Deep Rock Galactic",
+      "question": "How do I unlock Hazard 5+?",
+      "answerable": true,
+      "sources": [
+        "6890025005348584366"
+      ],
+      "mentions": [
+        "Beyond Lethal"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Overwatch",
+      "question": "Can we vote on maps now, and where?",
+      "lastPlayed": "2025-03-01",
+      "answerable": true,
+      "sources": [
+        "1803527891481153"
+      ],
+      "mentions": [
+        "Quick Play",
+        "Competitive"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Cyberpunk 2077",
+      "question": "I run a Sihil katana build with quickhacks. Did anything change for it?",
+      "lastPlayed": "2026-01-01",
+      "answerable": true,
+      "sources": [
+        "1851095567590846"
+      ],
+      "mentions": [
+        "Boar Carver"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Rust",
+      "question": "My group is 12 people. How much extra upkeep do we pay?",
+      "answerable": true,
+      "sources": [
+        "1842846814444168"
+      ],
+      "mentions": [
+        "20 ?%"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Path of Exile",
+      "question": "I stocked up on scarabs. Are they still useful?",
+      "lastPlayed": "2026-08-01",
+      "answerable": true,
+      "sources": [
+        "1848664643347678"
+      ],
+      "mentions": [
+        "Threads of Creation"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "No Man's Sky",
+      "question": "Can I own a space station?",
+      "lastPlayed": "2026-03-01",
+      "answerable": true,
+      "sources": [
+        "1843481262688949",
+        "1847920302231131"
+      ],
+      "mentions": [
+        "buy|own|purchase"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Hades II",
+      "question": "I played in early access. Do I have to start over to get the achievements?",
+      "lastPlayed": "2025-06-01",
+      "answerable": true,
+      "sources": [
+        "1811772772248733",
+        "1811772772248738"
+      ],
+      "mentions": [
+        "retroactive|don't need|do not need|no need|no\\b"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Hades II",
+      "question": "What happened to Profuse Bleeding from Ares?",
+      "lastPlayed": "2026-01-01",
+      "answerable": true,
+      "sources": [
+        "1829528821318255"
+      ],
+      "mentions": [
+        "falling blade|Plasma"
+      ]
+    },
+    {
+      "half": "final",
+      "game": "Overwatch",
+      "question": "When are the PvE story missions coming back?",
+      "lastPlayed": "2024-06-01",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "Elden Ring",
+      "question": "Did they add an easy mode?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "Path of Exile",
+      "question": "What is the best league starter build right now?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "No Man's Sky",
+      "question": "Was permadeath mode removed?",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    },
+    {
+      "half": "final",
+      "game": "Dota 2",
+      "question": "What did patch 7.41 do to Axe's Berserker's Call?",
+      "lastPlayed": "2026-01-01",
+      "answerable": false,
+      "sources": [],
+      "mentions": []
+    }
+  ]
+}

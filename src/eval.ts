@@ -10,9 +10,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import {
-  DEFAULT_EFFORT, EFFORTS, MODEL, PROMPT_VERSION, estimateCost, explainFailure, readPosts, type Effort, type PostRead, type PostToRead,
-} from "./classifier.ts";
+import { DEFAULT_EFFORT, PROMPT_VERSION, estimateCost, readPosts, type PostRead, type PostToRead } from "./classifier.ts";
+import { EFFORTS, MODEL, explainFailure, type Effort } from "./claude.ts";
 import { openDb } from "./db.ts";
 import { readLabelSet } from "./label-set.ts";
 import { percent, score } from "./scores.ts";

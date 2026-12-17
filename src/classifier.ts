@@ -4,22 +4,16 @@
 // really there and drops the change if it isn't, so a made-up change can't get through on
 // the model's word. The source link is always the post's own URL, never one the model wrote.
 
-import Anthropic from "@anthropic-ai/sdk";
+import type Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import { bbcodeToText } from "./bbcode.ts";
+import { MODEL, PRICES, costOf, isOneOff, runWithinBudget, type Effort } from "./claude.ts";
 
-export const MODEL = "claude-haiku-5-5";
 /** Raise this after changing the prompt or the answer format, so stored posts get read again. */
 export const PROMPT_VERSION = 2;
-export const EFFORTS = ["low", "medium", "high"] as const;
-export type Effort = (typeof EFFORTS)[number];
 export const DEFAULT_EFFORT: Effort = "low";
 
-// Dollars per million tokens, for prompts up to 100,000 tokens. The longest post so far is
-// about 20,000.
-const INPUT_PRICE = 0.1;
-const OUTPUT_PRICE = 0.5;
 const MAX_TOKENS = 8000;
 
 const SYSTEM = `You read official Steam posts for a site that tells players what changed in a game since they last played.
@@ -80,7 +74,7 @@ export async function readPost(client: Anthropic, post: PostToRead, effort = DEF
     messages: [{ role: "user", content: userMessage(post, text) }],
   });
 
-  const cost = (response.usage.input_tokens * INPUT_PRICE + response.usage.output_tokens * OUTPUT_PRICE) / 1e6;
+  const cost = costOf(response.usage);
   if (response.stop_reason !== "end_turn") return { read: null, problem: `stopped early: ${response.stop_reason}`, cost };
 
   const answer = parseAnswer(response.content.map((block) => (block.type === "text" ? block.text : "")).join(""));
@@ -108,52 +102,21 @@ type ReadAllOptions = {
   onResult: (post: PostToRead, result: ReadResult) => void | Promise<void>;
 };
 
-/**
- * Reads many posts, a few at a time. One failed post doesn't stop the rest, but a bad key, no
- * credit or a rejected request would fail every post the same way, so those stop the run.
- */
-export async function readPosts(
+/** Reads many posts. One failed post doesn't stop the rest. */
+export function readPosts(
   client: Anthropic,
   posts: PostToRead[],
-  { effort, maxCost, concurrency = 5, onResult }: ReadAllOptions,
+  { effort, maxCost, concurrency, onResult }: ReadAllOptions,
 ): Promise<{ cost: number; skipped: number }> {
-  const queue = [...posts];
-  let cost = 0;
-  let stopped = false;
-  const worker = async () => {
-    while (!stopped && cost < maxCost) {
-      const post = queue.shift();
-      if (!post) return;
-      try {
-        const result = await readPost(client, post, effort).catch((error: unknown): ReadResult => {
-          if (!(error instanceof Anthropic.APIError) || isHopeless(error)) throw error;
-          return { read: null, problem: error.message, cost: 0 };
-        });
-        cost += result.cost;
-        await onResult(post, result);
-      } catch (error) {
-        stopped = true;
-        throw error;
-      }
-    }
-  };
-  // Let requests already under way finish and get saved before reporting a failure.
-  const workers = await Promise.allSettled(Array.from({ length: concurrency }, worker));
-  const failure = workers.find((result) => result.status === "rejected");
-  if (failure) throw failure.reason;
-  return { cost, skipped: queue.length };
+  return runWithinBudget(posts, async (post) => {
+    const result = await readPost(client, post, effort).catch((error: unknown): ReadResult => {
+      if (!isOneOff(error)) throw error;
+      return { read: null, problem: error.message, cost: 0 };
+    });
+    await onResult(post, result);
+    return result.cost;
+  }, { maxCost, concurrency });
 }
-
-/** What to tell the person running a script when the whole run had to stop. */
-export function explainFailure(error: unknown): string {
-  if (error instanceof Anthropic.AuthenticationError) return "Claude didn't accept the API key. Check ANTHROPIC_API_KEY in .env.";
-  if (error instanceof Anthropic.APIError) return `Claude's API stopped the run: ${error.message}`;
-  if (error instanceof Anthropic.AnthropicError) return "No Claude API key found. Put ANTHROPIC_API_KEY in .env.";
-  throw error;
-}
-
-const isHopeless = (error: InstanceType<typeof Anthropic.APIError>) =>
-  error.status !== undefined && error.status >= 400 && error.status < 500 && ![408, 409, 429].includes(error.status);
 
 /**
  * A rough guess made without calling the API: about 3.5 characters per token, plus the
@@ -162,7 +125,7 @@ const isHopeless = (error: InstanceType<typeof Anthropic.APIError>) =>
 export function estimateCost(posts: PostToRead[]): { likely: number; most: number } {
   const instructions = (SYSTEM.length + JSON.stringify(zodOutputFormat(Answer)).length) / 3.5;
   const input = posts.reduce((sum, post) => sum + bbcodeToText(post.contents).length / 3.5 + instructions + 50, 0);
-  const dollars = (outputPerPost: number) => (input * INPUT_PRICE + posts.length * outputPerPost * OUTPUT_PRICE) / 1e6;
+  const dollars = (outputPerPost: number) => (input * PRICES.input + posts.length * outputPerPost * PRICES.output) / 1e6;
   return { likely: dollars(1000), most: dollars(MAX_TOKENS) };
 }
 

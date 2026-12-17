@@ -1,6 +1,7 @@
 // Stores what the classifier said, so each post is paid for once and reused for everyone.
 
-import { MODEL, PROMPT_VERSION, type PostRead, type PostToRead } from "./classifier.ts";
+import { PROMPT_VERSION, type PostRead, type PostToRead } from "./classifier.ts";
+import { MODEL } from "./claude.ts";
 import type { Db } from "./db.ts";
 
 export type UnreadPost = PostToRead & { changedAt: string };

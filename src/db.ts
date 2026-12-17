@@ -42,6 +42,14 @@ const SCHEMA = [
     post_changed_at timestamptz NOT NULL,
     read_at timestamptz NOT NULL DEFAULT now()
   )`,
+  // Patches cut into short pieces for searching. See passages.ts.
+  `CREATE TABLE IF NOT EXISTS passages (
+    gid text REFERENCES posts (gid),
+    position integer,
+    contents text NOT NULL,
+    post_changed_at timestamptz NOT NULL,
+    PRIMARY KEY (gid, position)
+  )`,
   `CREATE INDEX IF NOT EXISTS posts_by_game_and_date ON posts (appid, posted_at DESC)`,
 ];
 
