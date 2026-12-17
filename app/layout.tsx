@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+import { siteUrl } from "./site.ts";
 
 const font = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font" });
 
 export const metadata: Metadata = {
-  title: { default: "AFKPatches: what changed while you were away", template: "%s | AFKPatches" },
+  metadataBase: new URL(siteUrl),
+  title: { default: "AFKPatches: game patch notes since you last played", template: "%s | AFKPatches" },
   description: "Pick a game and the day you last played. See the biggest changes since, each linked to its official post.",
 };
 

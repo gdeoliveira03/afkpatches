@@ -66,6 +66,8 @@ That's a small test, and most of its labels came from the same family of AI mode
 
 The page shows the same brief as the command, with a link you can share for each game and date. It's empty until you've run `npm run pull` and `npm run classify -- --yes`, which needs an Anthropic API key. Dates are in UTC.
 
+Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. Vercel doesn't need it.
+
 ### Test posts
 
 `evals/patch-labels.json` lists 150 posts marked "patch", "not patch" or "unsure". They're used to score the classifier. They're split into two halves: the prompt may only be adjusted using the first, and the second gives the final score. The mix is balanced on purpose, so the score won't equal its accuracy on all posts. Most were labeled by AI (Claude), not by a person, and each entry says which.

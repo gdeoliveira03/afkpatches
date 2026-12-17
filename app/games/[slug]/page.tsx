@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBrief, type Brief, type OutsideNotes } from "../../../src/brief.ts";
+import type { Brief, OutsideNotes } from "../../../src/brief.ts";
 import type { Coverage } from "../../../src/coverage.ts";
-import { getDb, getGames } from "../../data.ts";
+import type { ListedGame } from "../../../src/games.ts";
+import { getGameBrief, getGames } from "../../data.ts";
 import { isoDay, longDate, monthsAgo, shortDate } from "../../dates.ts";
 import { Picker } from "../../picker.tsx";
 
@@ -14,26 +15,41 @@ type Props = {
 
 const PRESETS = [[3, "3 months"], [6, "6 months"], [12, "1 year"], [24, "2 years"]] as const;
 
-async function findGame({ params }: Props) {
+async function load({ params, searchParams }: Props) {
   const { slug } = await params; // Next.js leaves this URL-encoded.
-  return (await getGames()).find((game) => encodeURIComponent(game.slug) === slug) ?? notFound();
+  const game = (await getGames()).find((game) => encodeURIComponent(game.slug) === slug) ?? notFound();
+  const { since: asked } = await searchParams;
+  const since = typeof asked === "string" && asked !== "" ? asked : null;
+  return { game, since, brief: await getGameBrief(game.appid, since ?? defaultStart(game)) };
 }
 
+/** A year ago, or the newest update if it's older than that, so the page isn't empty. */
+function defaultStart({ lastUpdate }: ListedGame): string {
+  const yearAgo = monthsAgo(12);
+  return lastUpdate && isoDay(lastUpdate) < yearAgo ? isoDay(lastUpdate) : yearAgo;
+}
+
+/** Titles use the words people search for: "patch notes", but only if the page has some. */
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { name } = await findGame(props);
-  return { title: `What changed in ${name}`, description: `The biggest changes in ${name} since you last played, each linked to its official post.` };
+  const { game, since, brief } = await load(props);
+  const start = brief && new Date(brief.since);
+  const lastNotes = brief?.coverage.lastPatchNotes;
+  const hasNotes = start && lastNotes && lastNotes >= start;
+  const topic = `${game.name} ${hasNotes ? "patch notes" : "updates"}`;
+  return {
+    title: since && start ? `${topic} since ${longDate(start)}` : `${topic}: what changed since you last played`,
+    description: start && brief.patches.length > 0
+      ? `The biggest changes in ${game.name} since ${longDate(start)}, from ${count(brief.patches.length, "update")}. Each links to its official Steam post.`
+      : `See what changed in ${game.name} since you last played, with links to the official Steam posts.`,
+    // Every date has its own address, so search engines are told to list only the one without a date.
+    alternates: { canonical: `/games/${encodeURIComponent(game.slug)}` },
+    robots: game.lastUpdate ? undefined : { index: false },
+  };
 }
 
 export default async function GamePage(props: Props) {
-  const game = await findGame(props);
-  const { since: asked } = await props.searchParams;
-  const since = typeof asked === "string" && asked !== "" ? asked : null;
-
-  let brief: Brief;
-  try {
-    brief = (await getBrief(await getDb(), game.appid, since ?? monthsAgo(12)))!;
-  } catch (error) {
-    if (!(error instanceof RangeError)) throw error;
+  const { game, since, brief } = await load(props);
+  if (!brief) {
     return (
       <section className="band">
         <h1>What changed in {game.name}</h1>
@@ -44,14 +60,19 @@ export default async function GamePage(props: Props) {
   }
 
   const start = new Date(brief.since);
+  const [heading, startLabel] = since
+    ? [`What changed in ${game.name} since ${longDate(start)}`, "You last played"]
+    : brief.since === monthsAgo(12)
+      ? [`What changed in ${game.name} in the last year`, "A year ago"]
+      : [`What changed in the newest ${game.name} update`, "Newest update"];
   const changes = brief.patches.reduce((sum, patch) => sum + patch.changes.length, 0);
   return (
     <>
       <section className="band">
-        <h1>What changed in {game.name} {since ? `since ${longDate(start)}` : "in the last year"}</h1>
+        <h1>{heading}</h1>
         <Picker game={game.slug} since={since ?? ""} />
         <Presets slug={game.slug} current={since} />
-        <TimeAway start={start} brief={brief} label={since ? "You last played" : "A year ago"} />
+        <TimeAway start={start} brief={brief} label={startLabel} />
       </section>
 
       <div className="brief">
