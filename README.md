@@ -2,7 +2,7 @@
 
 Coming back to a game after months away? AFKPatches tells you what changed since you last played, with a link to the official post behind every claim.
 
-**Status:** early. The web page runs on your own machine but isn't online yet. Pick one of the games in `games.json` and the day you last played, and it shows the biggest changes since.
+**Status:** early, and online at https://afkpatches.vercel.app. Pick one of the games in `games.json` and the day you last played, and it shows the biggest changes since.
 
 ## What v1 will do
 
