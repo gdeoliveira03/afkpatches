@@ -1,17 +1,17 @@
 {
   "tuning": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "model": "claude-haiku-5-5",
     "effort": "low",
-    "promptVersion": 2,
-    "costDollars": 0.0384,
+    "promptVersion": 3,
+    "costDollars": 0.0378,
     "classifier": {
       "posts": 72,
       "patches": 38,
       "found": 37,
-      "falseAlarms": 0,
+      "falseAlarms": 1,
       "recall": 0.9736842105263158,
-      "precision": 1
+      "precision": 0.9736842105263158
     },
     "keywordRule": {
       "posts": 72,
@@ -22,10 +22,16 @@
       "precision": 0.8888888888888888
     },
     "changes": {
-      "kept": 420,
-      "dropped": 1
+      "kept": 396,
+      "dropped": 0
     },
     "wrong": [
+      {
+        "gid": "7309977427451996281",
+        "game": "Overwatch",
+        "title": "Test your Teamwork in Hero Mastery Gauntlet",
+        "label": "not patch"
+      },
       {
         "gid": "6300039510119919466",
         "game": "Elden Ring",

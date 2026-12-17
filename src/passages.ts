@@ -62,7 +62,8 @@ type SearchOptions = { since?: string | null; until?: string | null; limit?: num
 
 /**
  * Best matches first. Passages with every word beat ones with only some, and the patch's title
- * counts a little. One game has at most about 1,000 passages, so this doesn't need an index.
+ * counts a little. The biggest game has about 3,000 passages and takes half a
+ * second, so this doesn't need an index yet.
  */
 export function searchPassages(db: Db, appid: number, query: string, { since, until, limit = 8 }: SearchOptions = {}): Promise<Passage[]> {
   return db.query<Passage>(

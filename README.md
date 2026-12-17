@@ -58,7 +58,7 @@ On the 74 labeled posts kept for the final score:
 | Classifier | 41 of 42 (97.6%) | 95.3% |
 | Keyword rule | 37 of 42 (88.1%) | 94.9% |
 
-That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. Both halves' scores and mistakes are in `evals/patch-scores.json`.
+That's a small test, and most of its labels came from the same family of AI models, so expect mistakes it can't show. The prompt has since gained one rule, that developer diaries about upcoming changes aren't patches. It was only checked on the first half, where it found 37 of 38 patches with one false alarm. Both halves' scores and mistakes are in `evals/patch-scores.json`.
 
 `npm run eval`, `npm run ask:eval` and `npm run classify` only show a cost estimate. To run them for real, put an Anthropic API key in `.env` and add `-- --yes`. Each run has a spending limit, which you can change with `--max-cost`.
 
@@ -97,7 +97,7 @@ Search engines get `/sitemap.xml`, with one page per game that has updates. If y
 
 ### Nightly update
 
-`npm run update` gets each game's new and edited posts, sorts them with Claude and makes them searchable. It needs an `ANTHROPIC_API_KEY` and stops at $0.05, which `--max-cost` changes. At about one new post a day for 12 games, sorting costs around a cent a month. If it stops partway, the next run picks up what's left. It exits with an error if anything went wrong, so cron or any other scheduler can run it.
+`npm run update` gets each game's new and edited posts, sorts them with Claude and makes them searchable. It needs an `ANTHROPIC_API_KEY` and stops at $0.05, which `--max-cost` changes. At about 6 new posts a day for 50 games, sorting costs around 10 cents a month. If it stops partway, the next run picks up what's left. It exits with an error if anything went wrong, so cron or any other scheduler can run it.
 
 `infra/` runs it every night on AWS Lambda, set up with Terraform, and sends an email if 26 hours go by without a good run. To set it up with your own AWS account:
 

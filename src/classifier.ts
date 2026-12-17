@@ -11,7 +11,7 @@ import { bbcodeToText } from "./bbcode.ts";
 import { MODEL, PRICES, costOf, isOneOff, runWithinBudget, type Effort } from "./claude.ts";
 
 /** Raise this after changing the prompt or the answer format, so stored posts get read again. */
-export const PROMPT_VERSION = 2;
+export const PROMPT_VERSION = 3;
 export const DEFAULT_EFFORT: Effort = "low";
 
 const MAX_TOKENS = 8000;
@@ -29,6 +29,7 @@ These do not:
 - A post that only says an update is out or links to notes elsewhere, without listing changes.
 - Temporary events, bonuses, sales, and cosmetic or shop items.
 - Changes that only apply inside a temporary event or a special mode, such as reworked abilities in a limited-time mode. The normal game stays the same.
+- Developer diaries, dev blogs and previews about changes still to come, however detailed. The patch notes list them once they're out.
 - Teasers, roadmaps, release dates, interviews, tournaments and community news without specific changes.
 
 If it is a patch, list what changed, biggest first, at most 15 changes. When there are more, keep the ones a returning player would care about most. If it is not a patch, list no changes.
