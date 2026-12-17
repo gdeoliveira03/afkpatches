@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { siteUrl } from "./site.ts";
 
@@ -31,6 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             {" "}<Link href="/privacy">Privacy</Link>
           </p>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
