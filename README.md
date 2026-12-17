@@ -90,6 +90,8 @@ The page shows the same brief as the command, with a link you can share for each
 
 If the server has an `ANTHROPIC_API_KEY`, each game page also has a question box. Each visitor gets 10 questions a day, and the site stops answering once it has spent $10 in a month. Both limits are in `src/allowance.ts`. Visitors can go past them with their own Anthropic key, which is used for that question and never stored on the server. Visitors are counted by a scrambled version of their IP address that changes every day. The daily limit trusts the `X-Forwarded-For` header, so put the page behind a proxy that sets it, as Vercel does.
 
+The privacy page (`app/privacy/page.tsx`) describes afkpatches.vercel.app. If you host your own copy, change it to match your setup.
+
 Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. On Vercel, turn on system environment variables instead. `npm run copy` fills the online database from your local one, so you don't pay to sort the posts again.
 
 ### Test posts

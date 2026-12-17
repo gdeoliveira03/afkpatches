@@ -28,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           </p>
           <p>
             Free and <a href="https://github.com/gdeoliveira03/afkpatches">open source</a>. Not affiliated with Valve or Steam.
+            {" "}<Link href="/privacy">Privacy</Link>
           </p>
         </footer>
       </body>

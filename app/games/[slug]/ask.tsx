@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { MAX_QUESTION, type AskEvent } from "../../ask/events.ts";
 import { Source } from "./source.tsx";
@@ -51,6 +52,7 @@ export function Ask({ game, since }: Props) {
           <input id="question" name="question" maxLength={MAX_QUESTION} required autoComplete="off" />
           <button type="submit" aria-disabled={working}>{working ? "Asking" : "Ask"}</button>
         </div>
+        <p className="ask-privacy">Your question goes to Anthropic, whose AI writes the answer. <Link href="/privacy">Read the privacy page</Link>.</p>
         <details ref={keyDetails} className="own-key">
           <summary>Use your own API key</summary>
           <label htmlFor="api-key">Anthropic API key</label>
