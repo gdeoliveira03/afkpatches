@@ -53,6 +53,9 @@ export async function openDb(target = process.env.DATABASE_URL ?? ".data/pglite"
 
 function openServer(connectionString: string): Db {
   const pool = new pg.Pool({ connectionString });
+  // Neon closes idle connections. Without this, that would crash the whole process; the pool
+  // opens a new connection when it needs one.
+  pool.on("error", (error) => console.warn(`Idle database connection closed: ${error.message}`));
   return {
     query: async <T>(sql: string, params?: unknown[]) => (await pool.query(sql, params)).rows as T[],
     close: () => pool.end(),

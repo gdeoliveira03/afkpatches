@@ -29,6 +29,7 @@ npm run eval             # what scoring the classifier would cost
 npm run classify         # what sorting your stored posts would cost
 npm run brief -- rust 2026-06-01   # the biggest changes since that day
 npm run dev              # the web page, at http://localhost:3000
+npm run copy             # copy your local database to the Postgres in COPY_TO_URL
 npm test
 npm run typecheck
 ```
@@ -66,7 +67,7 @@ That's a small test, and most of its labels came from the same family of AI mode
 
 The page shows the same brief as the command, with a link you can share for each game and date. It's empty until you've run `npm run pull` and `npm run classify -- --yes`, which needs an Anthropic API key. Dates are in UTC.
 
-Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. Vercel doesn't need it.
+Search engines get `/sitemap.xml`, with one page per game that has updates. If you put the page online, set `SITE_URL` to its address (like `https://example.com`) so those links are right. On Vercel, turn on system environment variables instead. `npm run copy` fills the online database from your local one, so you don't pay to sort the posts again.
 
 ### Test posts
 

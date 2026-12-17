@@ -14,6 +14,7 @@
     "start": "next start",
     "pull": "node src/pull.ts",
     "stats": "node src/stats.ts",
+    "copy": "node --env-file-if-exists=.env src/copy.ts",
     "last-played": "node --env-file-if-exists=.env src/last-played.ts",
     "coverage": "node src/coverage-report.ts",
     "classify": "node --env-file-if-exists=.env src/classify.ts",
